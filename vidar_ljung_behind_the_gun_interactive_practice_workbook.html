@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidar Ljung – Behind the Gun | Interactive English Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vl-forest: #083A22;
+      --vl-pine: #0E4D2E;
+      --vl-sage-bg: #F6F5F0;
+      --vl-sage-tint: #EBF2EE;
+      --vl-sage-border: #D6E2DC;
+      --vl-heather: #8C4A60;
+      --vl-heather-tint: #F7EEF1;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--vl-sage-bg);
+      color: #1A2E24;
+    }
+
+    /* 3D Flashcard Flip Animation */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .section-panel {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 2rem;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #tab-0 {
+        display: none !important;
+      }
+      input[type="text"] {
+        border: 1px solid #9ca3af !important;
+        background: #f9fafb !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#083A22] selection:text-white">
+
+  <!-- =====================================================================
+       VIDAR LJUNG BRANDED HEADER
+  ====================================================================== -->
+  <header class="bg-[#FAF9F5] border-b border-[#D6E2DC] sticky top-0 z-30 shadow-2xs no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Vidar Ljung Custom SVG Logo + Unit Title -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <a href="#top" onclick="switchTab('tab-0'); return false;" class="group flex items-center focus:outline-none" title="Vidar Ljung – Start">
+            <!-- Custom Crafted SVG faithfully reproducing Vidar Ljung botanical branch & stacked wordmark -->
+            <svg class="h-14 sm:h-16 w-auto shrink-0 transition-transform duration-200 group-hover:scale-[1.01]" viewBox="0 0 365 142" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vidar Ljung – Den lilla skolan med det stora hjärtat">
+              <!-- Botanical Branch Icon (Three rounded leaves on a clean stem) -->
+              <g stroke="#083A22" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Main vertical stem -->
+                <path d="M48 112 L48 48" />
+                <!-- Top-left upright leaf -->
+                <path d="M48 52 C43 36, 30 16, 37 12 C45 8, 53 31, 48 52 Z" />
+                <!-- Upper-right angled leaf -->
+                <path d="M48 64 C56 49, 70 33, 76 38 C82 43, 66 59, 48 64 Z" />
+                <!-- Lower-left angled leaf -->
+                <path d="M48 80 C38 66, 23 50, 17 56 C11 62, 31 76, 48 80 Z" />
+              </g>
+
+              <!-- Stacked Geometric Wordmark: VIDAR / LJUNG -->
+              <text x="92" y="56" fill="#083A22" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="47" letter-spacing="2.5">VIDAR</text>
+              <text x="95" y="106" fill="#083A22" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="47" letter-spacing="3.5">LJUNG</text>
+
+              <!-- Spaced-out Byline: DEN LILLA SKOLAN MED / DET STORA HJÄRTAT -->
+              <text x="97" y="124" fill="#083A22" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="9.6" letter-spacing="2.55">DEN LILLA SKOLAN MED</text>
+              <text x="97" y="137" fill="#083A22" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="9.6" letter-spacing="2.65">DET STORA HJÄRTAT</text>
+            </svg>
+          </a>
+
+          <div class="hidden sm:block h-11 w-px bg-[#D6E2DC]"></div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ui-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EBF2EE] text-[#083A22] border border-[#CFE0D7]">
+                English • Behind the Gun
+              </span>
+              <span id="save-status" class="text-xs text-[#4A6356] flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#0E4D2E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path></svg>
+                <span id="ui-saved-text">Saved locally</span>
+              </span>
+            </div>
+            <h1 id="ui-main-title" class="text-base sm:text-lg font-extrabold text-[#083A22] mt-1 tracking-tight">
+              Interactive Practice Workbook
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language Toggle, Live Score & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Language Toggle Pill -->
+          <div class="inline-flex items-center bg-[#EBF2EE] p-1 rounded-xl border border-[#CFE0D7]" role="group" aria-label="Language switcher">
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#083A22] text-white shadow-2xs">
+              🇬🇧 English
+            </button>
+            <button type="button" onclick="setLanguage('sv')" id="lang-btn-sv"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-[#083A22] hover:bg-white/60">
+              🇸🇪 Svenska
+            </button>
+          </div>
+
+          <!-- Score & Progress Pill -->
+          <div class="bg-white border border-[#D6E2DC] rounded-xl px-3.5 py-1.5 flex flex-col justify-center min-w-[135px] shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ui-score-label" class="text-[11px] font-bold text-[#4A6356] uppercase tracking-wider">Score:</span>
+              <span id="total-score" class="text-sm font-extrabold text-[#083A22]">0 / 82</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#EBF2EE] rounded-full overflow-hidden mt-1">
+              <div id="score-progress-bar" class="h-full bg-[#083A22] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button onclick="copyAllAnswers()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#083A22] text-white hover:bg-[#0E4D2E] active:scale-[0.99] transition shadow-2xs cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+            <span id="ui-copy-btn">Copy results</span>
+          </button>
+
+          <button onclick="preparePrint()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#083A22] border border-[#CFE0D7] hover:bg-[#EBF2EE] transition shadow-2xs cursor-pointer">
+            <svg class="w-4 h-4 text-[#083A22]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span id="ui-print-btn">Print / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Name & Section Tabs -->
+      <div class="mt-3.5 pt-3 border-t border-[#E4ECE8] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label id="ui-name-label" for="student-name" class="text-xs sm:text-sm font-bold text-[#083A22] whitespace-nowrap">Student name:</label>
+          <input type="text" id="student-name" placeholder="First and last name..." oninput="saveState()"
+            class="w-full sm:w-60 px-3 py-1.5 text-sm bg-white border border-[#CFE0D7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#083A22] transition" />
+        </div>
+
+        <!-- Navigation Tabs (Home Flashcards + 3 Practice Sections + Show All) -->
+        <nav class="flex overflow-x-auto no-scrollbar pb-1 xl:pb-0 gap-1.5" aria-label="Sections">
+          <button onclick="switchTab('tab-0')" id="btn-tab-0" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#083A22] text-white shadow-2xs">
+            🗂️ Vocabulary Flashcards
+          </button>
+          <button onclick="switchTab('tab-1')" id="btn-tab-1" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            1. Words from the text
+          </button>
+          <button onclick="switchTab('tab-2')" id="btn-tab-2" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            2. Adjectives &amp; Adverbs
+          </button>
+          <button onclick="switchTab('tab-3')" id="btn-tab-3" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            3. Translations of bli
+          </button>
+          <button onclick="switchTab('all')" id="btn-all" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            Show all
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Tip Banner (for Exercise Tabs) -->
+  <div id="exercise-tip-banner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="bg-[#FEF7E6] border border-[#F3D078] rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+      <div class="flex items-center gap-3">
+        <span class="text-xl shrink-0" aria-hidden="true">💡</span>
+        <p id="ui-hint-banner" class="text-xs sm:text-sm text-[#5C3A00] font-medium">
+          <strong>Tip:</strong> Press <kbd class="px-1.5 py-0.5 text-xs font-bold bg-white border border-[#E5C168] rounded-md shadow-2xs">Enter</kbd> in any box to check immediately, or click <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-[#FDE68A] text-[#5C3A00] border border-[#F3D078] mx-0.5">💡 Hint</span> next to any question for help!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Header -->
+  <div class="hidden print-only max-w-4xl mx-auto px-6 pt-6 pb-4 border-b border-slate-300">
+    <h1 class="text-2xl font-bold text-[#083A22]">Vidar Ljung – Behind the Gun (English Practice Results)</h1>
+    <p class="text-sm mt-1">
+      <strong id="print-label-name">Name:</strong> <span id="print-student-name">Not specified</span> &nbsp;|&nbsp;
+      <strong id="print-label-date">Date:</strong> <span id="print-date"></span> &nbsp;|&nbsp;
+      <strong id="print-label-score">Score:</strong> <span id="print-score"></span>
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ====================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ===================================================================
+         TAB 0 (HOME SCREEN): VOCABULARY FLASHCARDS (29 CARDS)
+    ==================================================================== -->
+    <section id="tab-0" class="section-panel fade-in bg-white rounded-3xl border border-[#D6E2DC] shadow-xs p-5 sm:p-8 no-print">
+      <!-- Top Header & CTA -->
+      <div class="border-b border-[#E4ECE8] pb-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span id="ui-fc-tag" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#083A22] bg-[#EBF2EE] px-3 py-1 rounded-full">
+            <span>🌿</span> Warm-Up &amp; Vocabulary Trainer
+          </span>
+          <h2 id="ui-fc-title" class="text-xl sm:text-2xl font-extrabold text-[#083A22] mt-2">
+            Vocabulary Flashcards – Behind the Gun
+          </h2>
+          <p id="ui-fc-desc" class="text-[#4A6356] text-sm mt-1">
+            Practice all 29 key words from the story and the adjective/adverb list before starting the exercises. Click the card or press <kbd class="px-1.5 py-0.5 text-xs font-bold bg-[#F6F5F0] border border-[#CFE0D7] rounded">Space</kbd> to flip!
+          </p>
+        </div>
+
+        <button type="button" onclick="switchTab('tab-1')"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-[#083A22] text-white hover:bg-[#0E4D2E] transition shadow-sm cursor-pointer">
+          <span id="ui-fc-start-btn">Start Practice Exercises</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
+
+      <!-- Filter Pills & Card Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Flashcard categories">
+          <button type="button" onclick="setFlashcardFilter('all')" id="fc-filter-all"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#083A22] text-white">
+            All cards (29)
+          </button>
+          <button type="button" onclick="setFlashcardFilter('story')" id="fc-filter-story"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            Story words (14)
+          </button>
+          <button type="button" onclick="setFlashcardFilter('adj')" id="fc-filter-adj"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+            Adjectives &amp; Adverbs (15)
+          </button>
+          <button type="button" onclick="setFlashcardFilter('practice')" id="fc-filter-practice"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#F7EEF1] text-[#8C4A60] hover:bg-[#EFE0E5]">
+            Needs practice (<span id="fc-practice-count">0</span>)
+          </button>
+        </div>
+
+        <!-- Direction & Shuffle Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleFlashcardDirection()" id="fc-dir-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FAF9F5] text-[#083A22] border border-[#CFE0D7] hover:bg-[#EBF2EE] transition cursor-pointer">
+            <span>⇄</span>
+            <span id="ui-fc-dir-label">English → Swedish</span>
+          </button>
+
+          <button type="button" onclick="shuffleFlashcards()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FAF9F5] text-[#083A22] border border-[#CFE0D7] hover:bg-[#EBF2EE] transition cursor-pointer">
+            <span>🔀</span>
+            <span id="ui-fc-shuffle">Shuffle</span>
+          </button>
+
+          <button type="button" onclick="resetFlashcardProgress()"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#5E7569] hover:text-[#8C4A60] hover:bg-[#F7EEF1] transition cursor-pointer">
+            <span id="ui-fc-reset">Reset progress</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Summary Strip -->
+      <div class="bg-[#F6F5F0] border border-[#D6E2DC] rounded-2xl px-4 py-2.5 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <div class="flex items-center gap-4">
+          <span class="text-[#083A22]">
+            <span id="ui-fc-card-counter-label">Card</span> <span id="fc-current-idx">1</span> / <span id="fc-total-count">29</span>
+          </span>
+          <span class="text-[#0E4D2E]">
+            ✓ <span id="ui-fc-known-label">Mastered:</span> <span id="fc-known-count">0</span> / 29
+          </span>
+        </div>
+        <div class="w-full sm:w-48 h-2 bg-[#DCE8E1] rounded-full overflow-hidden">
+          <div id="fc-mastery-bar" class="h-full bg-[#083A22] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Flashcard Stage -->
+      <div id="fc-stage-wrapper" class="max-w-2xl mx-auto">
+        <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fc-card-inner" class="preserve-3d relative w-full h-full">
+
+            <!-- FRONT OF CARD -->
+            <div class="backface-hidden absolute inset-0 rounded-3xl bg-[#FAF9F5] border-2 border-[#083A22]/20 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#EBF2EE] text-[#083A22]">
+                  Story Word • English
+                </span>
+                <span id="fc-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-[#4A6356] border border-[#D6E2DC]">
+                  Unmarked
+                </span>
+              </div>
+
+              <div class="text-center my-auto px-2">
+                <p id="fc-front-main" class="text-3xl sm:text-4xl font-extrabold text-[#083A22] tracking-tight">
+                  restless
+                </p>
+                <p id="fc-front-sub" class="text-sm sm:text-base font-medium text-[#4A6356] mt-2">
+                  adjective
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5E7569]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                <span id="ui-fc-tap-flip">Click card or press Space to flip</span>
+              </div>
+            </div>
+
+            <!-- BACK OF CARD -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-[#083A22] text-white border-2 border-[#083A22] shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-[#EBF2EE]">
+                  Swedish Translation
+                </span>
+                <span class="text-xs font-semibold text-[#CFE0D7]">Vidar Ljung</span>
+              </div>
+
+              <div class="text-center my-auto px-2">
+                <p id="fc-back-main" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  rastlös
+                </p>
+                <p id="fc-back-sub" class="text-sm sm:text-base text-[#CFE0D7] mt-2.5 max-w-lg mx-auto leading-relaxed">
+                  He is a restless person.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#CFE0D7]">
+                <span id="ui-fc-rate-prompt">How well did you know this word?</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation & Self-Rating Controls -->
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <!-- Prev / Flip / Next -->
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <button type="button" onclick="prevFlashcard()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">
+              ← <span id="ui-fc-prev">Previous</span>
+            </button>
+            <button type="button" onclick="flipFlashcard()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#083A22] border border-[#CFE0D7] hover:bg-[#FAF9F5] transition cursor-pointer">
+              <span id="ui-fc-flip-btn">Flip (Space)</span>
+            </button>
+            <button type="button" onclick="nextFlashcard()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">
+              <span id="ui-fc-next">Next</span> →
+            </button>
+          </div>
+
+          <!-- Mastery Buttons -->
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <button type="button" onclick="rateFlashcard('practice')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F7EEF1] text-[#8C4A60] border border-[#E5C6D0] hover:bg-[#EFE0E5] transition cursor-pointer">
+              ↻ <span id="ui-fc-practice-btn">Practice more</span>
+            </button>
+            <button type="button" onclick="rateFlashcard('known')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#083A22] text-white hover:bg-[#0E4D2E] transition shadow-2xs cursor-pointer">
+              ✓ <span id="ui-fc-know-btn">I know it</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Quick-Reference Word List -->
+      <div class="mt-8 pt-5 border-t border-[#E4ECE8]">
+        <button type="button" onclick="toggleWordListOverview()"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#083A22] hover:text-[#0E4D2E] transition cursor-pointer">
+          <span id="ui-fc-list-toggle">📋 Show full vocabulary reference list (29 words)</span>
+          <svg id="fc-list-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <div id="fc-reference-grid" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 1: WORDS FROM THE TEXT (14 SENTENCES)
+    ==================================================================== -->
+    <section id="tab-1" class="section-panel hidden fade-in bg-white rounded-3xl border border-[#D6E2DC] shadow-xs p-5 sm:p-8">
+      <div class="border-b border-[#E4ECE8] pb-4 mb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <span id="ui-p1-tag" class="text-xs font-extrabold uppercase tracking-wider text-[#083A22] bg-[#EBF2EE] px-2.5 py-0.5 rounded-full">
+            Part 1 • Vocabulary Practice
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#083A22] mt-1.5">Working with language – Words from the text</h2>
+          <p id="ui-p1-desc" class="text-[#4A6356] text-sm mt-1">
+            Complete the sentences by translating the Swedish word or phrase in brackets into English. All these words can be found in the word list in the story.
+          </p>
+        </div>
+        <div id="score-part1" class="shrink-0 bg-[#EBF2EE] text-[#083A22] border border-[#CFE0D7] px-3.5 py-1.5 rounded-xl text-sm font-extrabold">
+          Score: 0 / 14
+        </div>
+      </div>
+
+      <div id="part1-questions" class="space-y-3.5"></div>
+
+      <!-- Control Buttons Part 1 -->
+      <div class="mt-6 pt-5 border-t border-[#E4ECE8] flex flex-wrap items-center gap-3 no-print">
+        <button id="ui-check-p1" onclick="checkPart1()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#083A22] text-white hover:bg-[#0E4D2E] transition shadow-2xs cursor-pointer">
+          Check all answers
+        </button>
+        <button onclick="toggleKey('part1')" id="key-btn-part1" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">
+          Show answer key
+        </button>
+        <button id="ui-reset-p1" onclick="resetSection('part1')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#5E7569] hover:text-[#8C4A60] hover:bg-[#F7EEF1] transition cursor-pointer ml-auto">
+          Reset / Practice again
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: ADJECTIVES AND ADVERBS (2)
+    ==================================================================== -->
+    <section id="tab-2" class="section-panel hidden fade-in bg-white rounded-3xl border border-[#D6E2DC] shadow-xs p-5 sm:p-8">
+      <div class="border-b border-[#E4ECE8] pb-4 mb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <span id="ui-p2-tag" class="text-xs font-extrabold uppercase tracking-wider text-[#083A22] bg-[#EBF2EE] px-2.5 py-0.5 rounded-full">
+            Part 2 • Grammar Practice
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#083A22] mt-1.5">Adjectives and adverbs (2)</h2>
+          <p id="ui-p2-desc" class="text-[#4A6356] text-sm mt-1">
+            Practice the difference between adjectives and adverbs as well as spelling rules.
+          </p>
+        </div>
+        <div id="score-part2" class="shrink-0 bg-[#EBF2EE] text-[#083A22] border border-[#CFE0D7] px-3.5 py-1.5 rounded-xl text-sm font-extrabold">
+          Score: 0 / 53
+        </div>
+      </div>
+
+      <!-- Grammar Overview Box -->
+      <div class="bg-[#EBF2EE]/70 border-2 border-[#083A22]/25 rounded-2xl p-4 sm:p-5 mb-8 text-sm text-[#1A2E24] space-y-2.5">
+        <div class="flex items-center gap-2 font-extrabold text-[#083A22] text-base">
+          <svg class="w-5 h-5 text-[#083A22]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span id="ui-p2-gram-title">Grammar Overview: Adjective vs. Adverb</span>
+        </div>
+        <div id="ui-p2-gram-body" class="space-y-2">
+          <p>• An <strong>adjective</strong> describes a <u>noun</u> or a <u>pronoun</u>. <em>Example: They bought a <strong>blue</strong> car.</em></p>
+          <p>• An <strong>adverb</strong> describes a <u>verb</u>, an <u>adjective</u>, another <u>adverb</u> or a <u>whole sentence</u>. <em>Example: She walked <strong>quickly</strong>. / It's <strong>very</strong> cold. / <strong>Hopefully</strong>, I'll go to university next year.</em></p>
+          <p>• You usually add <strong>-ly</strong> to the adjective (<em>quick → quickly</em>), but some adverbs have the same form as the adjective (<em>fast → fast</em>, <em>early → early</em>, <em>long → long</em>).</p>
+        </div>
+      </div>
+
+      <!-- Part 2a: Table -->
+      <div class="mb-10">
+        <h3 class="text-lg font-extrabold text-[#083A22] mb-1">a) Complete the table</h3>
+        <p id="ui-p2a-desc" class="text-sm text-[#4A6356] mb-4">
+          Complete the middle and right columns in the table below. Be careful of any irregular adverbs! (Fill in the English adverb and the Swedish translation for adjective / adverb).
+        </p>
+
+        <div class="overflow-x-auto border border-[#D6E2DC] rounded-2xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#EBF2EE] text-[#083A22] border-b border-[#D6E2DC]">
+                <th class="py-3 px-3 font-extrabold w-10">#</th>
+                <th class="py-3 px-3 font-extrabold w-1/5">Adjective</th>
+                <th class="py-3 px-3 font-extrabold w-1/4">Adverb</th>
+                <th class="py-3 px-3 font-extrabold">Swedish translation: adjective / adverb</th>
+                <th id="ui-p2a-help-col" class="py-3 px-3 font-extrabold text-right w-28 no-print">Help</th>
+              </tr>
+            </thead>
+            <tbody id="part2a-tbody" class="divide-y divide-[#E4ECE8]">
+              <!-- Row 0 (Example) -->
+              <tr class="bg-[#FAF9F5] text-[#4A6356] italic">
+                <td class="py-2.5 px-3 font-bold">0</td>
+                <td class="py-2.5 px-3 font-bold text-[#083A22]">happy</td>
+                <td class="py-2.5 px-3">happily</td>
+                <td class="py-2.5 px-3">lycklig, glad / lyckligt, glatt, lyckligtvis</td>
+                <td id="ui-p2a-ex-label" class="py-2.5 px-3 text-right text-xs text-[#5E7569] no-print">Example</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part 2b: Fill in the blanks -->
+      <div>
+        <h3 class="text-lg font-extrabold text-[#083A22] mb-1">b) Fill in the blanks</h3>
+        <p id="ui-p2b-desc" class="text-sm text-[#4A6356] mb-4">
+          Now use some of the adjectives and adverbs in part (a) to fill in the blanks in the following sentences.
+        </p>
+
+        <div id="part2b-questions" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Control Buttons Part 2 -->
+      <div class="mt-6 pt-5 border-t border-[#E4ECE8] flex flex-wrap items-center gap-3 no-print">
+        <button id="ui-check-p2" onclick="checkPart2()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#083A22] text-white hover:bg-[#0E4D2E] transition shadow-2xs cursor-pointer">
+          Check all answers (2a &amp; 2b)
+        </button>
+        <button onclick="toggleKey('part2')" id="key-btn-part2" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">
+          Show answer key
+        </button>
+        <button id="ui-reset-p2" onclick="resetSection('part2')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#5E7569] hover:text-[#8C4A60] hover:bg-[#F7EEF1] transition cursor-pointer ml-auto">
+          Reset / Practice again
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: TRANSLATIONS OF BLI (15 SENTENCES)
+    ==================================================================== -->
+    <section id="tab-3" class="section-panel hidden fade-in bg-white rounded-3xl border border-[#D6E2DC] shadow-xs p-5 sm:p-8">
+      <div class="border-b border-[#E4ECE8] pb-4 mb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <span id="ui-p3-tag" class="text-xs font-extrabold uppercase tracking-wider text-[#083A22] bg-[#EBF2EE] px-2.5 py-0.5 rounded-full">
+            Part 3 • Verbs &amp; Expressions
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#083A22] mt-1.5">Translations of <em>bli</em></h2>
+          <p id="ui-p3-desc" class="text-[#4A6356] text-sm mt-1">
+            The Swedish word <strong>bli</strong> covers several different verbs in English depending on context.
+          </p>
+        </div>
+        <div id="score-part3" class="shrink-0 bg-[#EBF2EE] text-[#083A22] border border-[#CFE0D7] px-3.5 py-1.5 rounded-xl text-sm font-extrabold">
+          Score: 0 / 15
+        </div>
+      </div>
+
+      <!-- Rule Overview Box for 'bli' -->
+      <div class="mb-8 bg-[#EBF2EE]/70 border-2 border-[#083A22]/25 rounded-2xl p-4 sm:p-5 text-sm text-[#1A2E24] space-y-2.5">
+        <div class="flex items-center gap-2 font-extrabold text-[#083A22] text-base">
+          <svg class="w-5 h-5 text-[#083A22]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span id="ui-p3-rule-title">Rule Box: How to translate <em>bli</em></span>
+        </div>
+        <div id="ui-p3-rule-body" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1">
+          <p>• <strong>become</strong> – the most common word used to describe change or development (e.g. <em>become a doctor</em>).</p>
+          <p>• <strong>be</strong> – used about the future, where there is no change, or with certain adjectives (e.g. <em>be happy, was surprised</em>).</p>
+          <p>• <strong>get</strong> – used in informal language with adjectives (e.g. <em>get dirty, get tired</em>).</p>
+          <p>• <strong>grow</strong> – describes a slow change or development (e.g. <em>grow older</em>).</p>
+          <p class="sm:col-span-2">• <strong>other verbs (turn, go, make, fall)</strong> – used in specific fixed expressions (e.g. <em>turn 50, turn pale, go bad/sour/deaf/mad, fall ill, make a good pilot</em>).</p>
+        </div>
+      </div>
+
+      <!-- Choose correct verb (1-15) -->
+      <div>
+        <h3 id="ui-p3-subhead" class="text-lg font-extrabold text-[#083A22] mb-1">Choose the correct verb (1–15)</h3>
+        <p id="ui-p3-subdesc" class="text-sm text-[#4A6356] mb-4">
+          In each sentence in questions 1–15 there are two verbs which correspond to the Swedish verb <strong>bli</strong>. Click the verb which you think is correct.
+        </p>
+
+        <div id="part3-questions" class="space-y-3"></div>
+      </div>
+
+      <!-- Control Buttons Part 3 -->
+      <div class="mt-6 pt-5 border-t border-[#E4ECE8] flex flex-wrap items-center gap-3 no-print">
+        <button id="ui-check-p3" onclick="checkPart3()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#083A22] text-white hover:bg-[#0E4D2E] transition shadow-2xs cursor-pointer">
+          Check all answers
+        </button>
+        <button onclick="toggleKey('part3')" id="key-btn-part3" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">
+          Show answer key
+        </button>
+        <button id="ui-reset-p3" onclick="resetSection('part3')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#5E7569] hover:text-[#8C4A60] hover:bg-[#F7EEF1] transition cursor-pointer ml-auto">
+          Reset / Practice again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Branded Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-[#5E7569] no-print">
+    <p><strong>Vidar Ljung</strong> – Den lilla skolan med det stora hjärtat • Digital English Practice</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-[#083A22] text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-semibold border border-[#1B5E3D]">
+      <svg class="w-5 h-5 text-[#86EFAC] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span id="toast-message">Results copied!</span>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Reset -->
+  <div id="confirm-modal" class="fixed inset-0 bg-[#083A22]/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-[#D6E2DC]">
+      <h3 id="ui-modal-title" class="text-lg font-extrabold text-[#083A22]">Reset this section?</h3>
+      <p id="ui-modal-desc" class="text-sm text-[#4A6356] mt-1.5">Are you sure you want to clear all your answers in this section so you can practice again?</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="ui-modal-cancel" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1] transition cursor-pointer">Cancel</button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#8C4A60] text-white hover:bg-[#743B4E] transition cursor-pointer">Yes, reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TRANSLATIONS (ENGLISH DEFAULT & SWEDISH ONE-CLICK TOGGLE)
+    // =========================================================================
+
+    const I18N = {
+      en: {
+        pageTitle: "Vidar Ljung – Behind the Gun | Interactive English Practice",
+        badge: "English • Behind the Gun",
+        savedText: "Saved locally",
+        mainTitle: "Interactive Practice Workbook",
+        scoreLabel: "Score:",
+        scorePrefix: "Score:",
+        copyBtn: "Copy results",
+        printBtn: "Print / PDF",
+        nameLabel: "Student name:",
+        namePlaceholder: "First and last name...",
+        tabFlashcards: "🗂️ Vocabulary Flashcards",
+        showAllTab: "Show all",
+        hintBanner: `<strong>Tip:</strong> Press <kbd class="px-1.5 py-0.5 text-xs font-bold bg-white border border-[#E5C168] rounded-md shadow-2xs">Enter</kbd> in any box to check immediately, or click <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-[#FDE68A] text-[#5C3A00] border border-[#F3D078] mx-0.5">💡 Hint</span> next to any question for help!`,
+        hintBtn: "💡 Hint",
+        hintPrefixHelp: "💡 Help:",
+        hintPrefixGrammar: "💡 Grammar Tip:",
+        hintPrefixRule: "💡 Grammar Rule:",
+
+        // Flashcards UI
+        fcTag: "Warm-Up & Vocabulary Trainer",
+        fcTitle: "Vocabulary Flashcards – Behind the Gun",
+        fcDesc: `Practice all 29 key words from the story and the adjective/adverb list before starting the exercises. Click the card or press <kbd class="px-1.5 py-0.5 text-xs font-bold bg-[#F6F5F0] border border-[#CFE0D7] rounded">Space</kbd> to flip!`,
+        fcStartBtn: "Start Practice Exercises",
+        fcFilterAll: "All cards (29)",
+        fcFilterStory: "Story words (14)",
+        fcFilterAdj: "Adjectives & Adverbs (15)",
+        fcFilterPracticePrefix: "Needs practice",
+        fcDirEnSv: "English → Swedish",
+        fcDirSvEn: "Swedish → English",
+        fcShuffle: "Shuffle",
+        fcReset: "Reset progress",
+        fcCardLabel: "Card",
+        fcKnownLabel: "Mastered:",
+        fcTapFlip: "Click card or press Space to flip",
+        fcRatePrompt: "How well did you know this word?",
+        fcPrev: "Previous",
+        fcFlipBtn: "Flip (Space)",
+        fcNext: "Next",
+        fcPracticeBtn: "Practice more",
+        fcKnowBtn: "I know it",
+        fcListShow: "📋 Show full vocabulary reference list (29 words)",
+        fcListHide: "📋 Hide vocabulary reference list",
+        fcStatusUnmarked: "Unmarked",
+        fcStatusKnown: "✓ Mastered",
+        fcStatusPractice: "↻ Practice more",
+        fcBadgeStoryEn: "Story Word • English",
+        fcBadgeStorySv: "Story Word • Swedish",
+        fcBadgeAdjEn: "Adjective / Adverb • English",
+        fcBadgeAdjSv: "Adjective / Adverb • Swedish",
+        fcEmptyPractice: "Great job! You have no cards marked 'Needs practice' right now.",
+        fcToastShuffled: "Flashcards shuffled!",
+        fcToastReset: "Flashcard mastery progress reset!",
+
+        // Part 1: Words from the text
+        p1Tag: "Part 1 • Vocabulary Practice",
+        p1Desc: "Complete the sentences by translating the Swedish word or phrase in brackets into English. All these words can be found in the word list in the story.",
+        p1InputPlaceholder: "English...",
+        checkBtn: "Check all answers",
+        showKeyBtn: "Show answer key",
+        hideKeyBtn: "Hide answer key",
+        resetBtn: "Reset / Practice again",
+
+        // Part 2: Adjectives & Adverbs
+        p2Tag: "Part 2 • Grammar Practice",
+        p2Desc: "Practice the difference between adjectives and adverbs as well as spelling rules.",
+        p2GramTitle: "Grammar Overview: Adjective vs. Adverb",
+        p2GramBody: `
+          <p>• An <strong>adjective</strong> describes a <u>noun</u> or a <u>pronoun</u>. <em>Example: They bought a <strong>blue</strong> car.</em></p>
+          <p>• An <strong>adverb</strong> describes a <u>verb</u>, an <u>adjective</u>, another <u>adverb</u> or a <u>whole sentence</u>. <em>Example: She walked <strong>quickly</strong>. / It's <strong>very</strong> cold. / <strong>Hopefully</strong>, I'll go to university next year.</em></p>
+          <p>• You usually add <strong>-ly</strong> to the adjective (<em>quick → quickly</em>), but some adverbs have the same form as the adjective (<em>fast → fast</em>, <em>early → early</em>, <em>long → long</em>).</p>
+        `,
+        p2aDesc: "Complete the middle and right columns in the table below. Be careful of any irregular adverbs! (Fill in the English adverb and the Swedish translation for adjective / adverb).",
+        p2aHelpCol: "Help",
+        p2aExLabel: "Example",
+        p2aAdvPlaceholder: "adverb...",
+        p2aSwePlaceholder: "Swedish translation...",
+        p2bDesc: "Now use some of the adjectives and adverbs in part (a) to fill in the blanks in the following sentences.",
+        checkP2Btn: "Check all answers (2a & 2b)",
+
+        // Part 3: Translations of bli
+        p3Tag: "Part 3 • Verbs & Expressions",
+        p3Desc: "The Swedish word <strong>bli</strong> covers several different verbs in English depending on context.",
+        p3RuleTitle: "Rule Box: How to translate <em>bli</em>",
+        p3RuleBody: `
+          <p>• <strong>become</strong> – the most common word used to describe change or development (e.g. <em>become a doctor</em>).</p>
+          <p>• <strong>be</strong> – used about the future, where there is no change, or with certain adjectives (e.g. <em>be happy, was surprised</em>).</p>
+          <p>• <strong>get</strong> – used in informal language with adjectives (e.g. <em>get dirty, get tired</em>).</p>
+          <p>• <strong>grow</strong> – describes a slow change or development (e.g. <em>grow older</em>).</p>
+          <p class="sm:col-span-2">• <strong>other verbs (turn, go, make, fall)</strong> – used in specific fixed expressions (e.g. <em>turn 50, turn pale, go bad/sour/deaf/mad, fall ill, make a good pilot</em>).</p>
+        `,
+        p3Subhead: "Choose the correct verb (1–15)",
+        p3Subdesc: "In each sentence in questions 1–15 there are two verbs which correspond to the Swedish verb <strong>bli</strong>. Click the verb which you think is correct.",
+
+        // Feedback & Modals
+        fbCorrect: "✓ Correct!",
+        fbCorrectShort: "✓ Correct",
+        fbWrongTry: "✗ Try again (or click Show answer key)",
+        fbWrongShort: "✗ Incorrect",
+        fbKeyPrefix: "✗ Answer key:",
+        modalTitle: "Reset this section?",
+        modalDesc: "Are you sure you want to clear all your answers in this section so you can practice again?",
+        modalCancel: "Cancel",
+        modalConfirm: "Yes, reset",
+        toastCleared: "Section cleared – ready to practice again!",
+        toastCopiedAll: "Your practice results have been copied!",
+        toastCopyErr: "Could not copy automatically. Please select and copy manually.",
+        printNameLabel: "Name:",
+        printDateLabel: "Date:",
+        printScoreLabel: "Score:",
+        notSpecified: "Not specified"
+      },
+      sv: {
+        pageTitle: "Vidar Ljung – Behind the Gun | Interaktiv Engelskträning",
+        badge: "Engelska • Behind the Gun",
+        savedText: "Sparat lokalt",
+        mainTitle: "Interaktivt Träningshäfte",
+        scoreLabel: "Poäng:",
+        scorePrefix: "Poäng:",
+        copyBtn: "Kopiera resultat",
+        printBtn: "Skriv ut / PDF",
+        nameLabel: "Elevens namn:",
+        namePlaceholder: "För- och efternamn...",
+        tabFlashcards: "🗂️ Gloskort (Flashcards)",
+        showAllTab: "Visa alla",
+        hintBanner: `<strong>Tips:</strong> Tryck <kbd class="px-1.5 py-0.5 text-xs font-bold bg-white border border-[#E5C168] rounded-md shadow-2xs">Enter</kbd> i valfri ruta för direkträttning, eller klicka på <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-[#FDE68A] text-[#5C3A00] border border-[#F3D078] mx-0.5">💡 Ledtråd</span> bredvid frågan för hjälp!`,
+        hintBtn: "💡 Ledtråd",
+        hintPrefixHelp: "💡 Hjälp:",
+        hintPrefixGrammar: "💡 Grammatiktips:",
+        hintPrefixRule: "💡 Grammatikregel:",
+
+        // Flashcards UI
+        fcTag: "Uppvärmning & Glosträning",
+        fcTitle: "Gloskort (Flashcards) – Behind the Gun",
+        fcDesc: `Öva på alla 29 nyckelord från berättelsen samt adjektiv- och adverblistan innan du börjar med övningarna. Klicka på kortet eller tryck <kbd class="px-1.5 py-0.5 text-xs font-bold bg-[#F6F5F0] border border-[#CFE0D7] rounded">Mellanslag</kbd> för att vända!`,
+        fcStartBtn: "Börja med övningarna",
+        fcFilterAll: "Alla kort (29)",
+        fcFilterStory: "Textglosor (14)",
+        fcFilterAdj: "Adjektiv & Adverb (15)",
+        fcFilterPracticePrefix: "Behöver öva mer",
+        fcDirEnSv: "Engelska → Svenska",
+        fcDirSvEn: "Svenska → Engelska",
+        fcShuffle: "Blanda kort",
+        fcReset: "Nollställ framsteg",
+        fcCardLabel: "Kort",
+        fcKnownLabel: "Kan ordet:",
+        fcTapFlip: "Klicka på kortet eller tryck Mellanslag för att vända",
+        fcRatePrompt: "Hur bra kunde du det här ordet?",
+        fcPrev: "Föregående",
+        fcFlipBtn: "Vänd (Mellanslag)",
+        fcNext: "Nästa",
+        fcPracticeBtn: "Öva mer",
+        fcKnowBtn: "Jag kan det",
+        fcListShow: "📋 Visa hela gloslistan (29 ord)",
+        fcListHide: "📋 Dölj gloslistan",
+        fcStatusUnmarked: "Omarkerad",
+        fcStatusKnown: "✓ Kan ordet",
+        fcStatusPractice: "↻ Öva mer",
+        fcBadgeStoryEn: "Textglosa • Engelska",
+        fcBadgeStorySv: "Textglosa • Svenska",
+        fcBadgeAdjEn: "Adjektiv / Adverb • Engelska",
+        fcBadgeAdjSv: "Adjektiv / Adverb • Svenska",
+        fcEmptyPractice: "Snyggt jobbat! Du har inga kort markerade som 'Öva mer' just nu.",
+        fcToastShuffled: "Korten har blandats!",
+        fcToastReset: "Gloskortens framsteg har nollställts!",
+
+        // Part 1: Words from the text
+        p1Tag: "Del 1 • Ordförrådsträning",
+        p1Desc: "Fyll i luckorna genom att översätta det svenska ordet eller uttrycket inom parentes till engelska. Alla ord finns i ordlistan till berättelsen.",
+        p1InputPlaceholder: "engelska...",
+        checkBtn: "Rätta alla svar",
+        showKeyBtn: "Visa facit",
+        hideKeyBtn: "Dölj facit",
+        resetBtn: "Rensa / Öva igen",
+
+        // Part 2: Adjectives & Adverbs
+        p2Tag: "Del 2 • Grammatikträning",
+        p2Desc: "Öva på skillnaden mellan adjektiv och adverb samt stavningsregler.",
+        p2GramTitle: "Grammatiköversikt: Adjektiv vs. Adverb",
+        p2GramBody: `
+          <p>• Ett <strong>adjektiv</strong> (adjective) beskriver ett <u>substantiv</u> eller <u>pronomen</u>. <em>Exempel: They bought a <strong>blue</strong> car.</em></p>
+          <p>• Ett <strong>adverb</strong> (adverb) beskriver ett <u>verb</u>, ett <u>adjektiv</u>, ett annat <u>adverb</u> eller en <u>hel mening</u>. <em>Exempel: She walked <strong>quickly</strong>. / It's <strong>very</strong> cold. / <strong>Hopefully</strong>, I'll go to university next year.</em></p>
+          <p>• Man lägger oftast till <strong>-ly</strong> på adjektivet (<em>quick → quickly</em>), men vissa adverb har samma form som adjektivet (<em>fast → fast</em>, <em>early → early</em>, <em>long → long</em>).</p>
+        `,
+        p2aDesc: "Fyll i den mittersta och högra kolumnen i tabellen nedan. Se upp för oregelbundna adverb! (Fyll i adverb på engelska samt svensk översättning för adjektiv / adverb).",
+        p2aHelpCol: "Hjälp",
+        p2aExLabel: "Exempel",
+        p2aAdvPlaceholder: "adverb...",
+        p2aSwePlaceholder: "svensk översättning...",
+        p2bDesc: "Använd nu några av adjektiven och adverben från del (a) för att fylla i luckorna i meningarna nedan.",
+        checkP2Btn: "Rätta alla svar (2a & 2b)",
+
+        // Part 3: Translations of bli
+        p3Tag: "Del 3 • Verb & Uttryck",
+        p3Desc: "Det svenska verbet <strong>bli</strong> översätts med flera olika verb på engelska beroende på sammanhanget.",
+        p3RuleTitle: "Regelruta: Så översätter du <em>bli</em>",
+        p3RuleBody: `
+          <p>• <strong>become</strong> – det vanligaste ordet för att beskriva förändring eller utveckling (t.ex. <em>become a doctor</em>).</p>
+          <p>• <strong>be</strong> – används om framtiden, när det inte sker någon förändring, eller med vissa adjektiv (t.ex. <em>be happy, was surprised</em>).</p>
+          <p>• <strong>get</strong> – används i vardagligt/informellt språk med adjektiv (t.ex. <em>get dirty, get tired</em>).</p>
+          <p>• <strong>grow</strong> – beskriver en långsam förändring eller utveckling (t.ex. <em>grow older</em>).</p>
+          <p class="sm:col-span-2">• <strong>other verbs (turn, go, make, fall)</strong> – används i vissa fasta uttryck (t.ex. <em>turn 50, turn pale, go bad/sour/deaf/mad, fall ill, make a good pilot</em>).</p>
+        `,
+        p3Subhead: "Välj rätt verb (1–15)",
+        p3Subdesc: "I varje mening (1–15) finns två verb som motsvarar svenskans <strong>bli</strong>. Klicka på det verb som du tycker är rätt.",
+
+        // Feedback & Modals
+        fbCorrect: "✓ Rätt!",
+        fbCorrectShort: "✓ Rätt",
+        fbWrongTry: "✗ Försök igen (eller klicka på Visa facit)",
+        fbWrongShort: "✗ Fel",
+        fbKeyPrefix: "✗ Facit:",
+        modalTitle: "Rensa den här sektionen?",
+        modalDesc: "Är du säker på att du vill rensa alla dina svar i den här sektionen så att du kan öva igen?",
+        modalCancel: "Avbryt",
+        modalConfirm: "Ja, rensa",
+        toastCleared: "Sektionen är rensad – redo att öva igen!",
+        toastCopiedAll: "Dina övningsresultat har kopierats!",
+        toastCopyErr: "Kunde inte kopiera automatiskt. Markera och kopiera manuellt.",
+        printNameLabel: "Namn:",
+        printDateLabel: "Datum:",
+        printScoreLabel: "Poäng:",
+        notSpecified: "Ej angivet"
+      }
+    };
+
+    // =========================================================================
+    // VOCABULARY FLASHCARDS DATA (29 CARDS: 14 STORY WORDS + 15 ADJ/ADV)
+    // =========================================================================
+
+    const FLASHCARDS = [
+      // 14 Story Words
+      { id: "s1", category: "story", en: "restless", enSub: "adjective", sv: "rastlös", svSub: "He is a restless person." },
+      { id: "s2", category: "story", en: "captured", enSub: "verb (past tense of capture)", sv: "tillfångatog", svSub: "The soldiers captured ten rebels." },
+      { id: "s3", category: "story", en: "disappeared", enSub: "verb (past tense of disappear)", sv: "försvann", svSub: "The child soldiers disappeared into the jungle." },
+      { id: "s4", category: "story", en: "dozed off", enSub: "phrasal verb (past tense of doze off)", sv: "slumrade till", svSub: "Ishmael dozed off while guarding the camp." },
+      { id: "s5", category: "story", en: "tremendous", enSub: "adjective", sv: "oerhörd, enorm", svSub: "Running through the forest gave him a tremendous rush of energy." },
+      { id: "s6", category: "story", en: "ran out of", enSub: "phrasal verb (past tense of run out of)", sv: "fick slut på", svSub: "When the soldiers ran out of food and ammunition..." },
+      { id: "s7", category: "story", en: "replaced", enSub: "verb (past / passive of replace)", sv: "ersattes", svSub: "Daily activities were replaced by soldierly things." },
+      { id: "s8", category: "story", en: "rounded up", enSub: "phrasal verb (passive of round up)", sv: "samlades ihop", svSub: "The rebels were rounded up by the child soldiers." },
+      { id: "s9", category: "story", en: "at close range", enSub: "prepositional phrase", sv: "på nära håll", svSub: "They shot him at close range." },
+      { id: "s10", category: "story", en: "raised", enSub: "verb (past tense of raise)", sv: "lyfte, höjde", svSub: "He raised his arm and shouted in anger." },
+      { id: "s11", category: "story", en: "announced", enSub: "verb (past tense of announce)", sv: "meddelade, tillkännagav", svSub: "The lieutenant announced the new orders." },
+      { id: "s12", category: "story", en: "remorseful", enSub: "adjective", sv: "ångerfull", svSub: "Despite the heavy fighting he didn't feel remorseful." },
+      { id: "s13", category: "story", en: "amount", enSub: "noun", sv: "mängd", svSub: "They found a large amount of food and supplies." },
+      { id: "s14", category: "story", en: "blurred", enSub: "adjective", sv: "suddig", svSub: "His sight became blurred." },
+
+      // 15 Adjectives & Adverbs (Rows 0-14)
+      { id: "a0", category: "adj", en: "happy / happily", enSub: "adjective / adverb", sv: "lycklig, glad / lyckligt, glatt, lyckligtvis", svSub: "Happily, no one was injured." },
+      { id: "a1", category: "adj", en: "comfortable / comfortably", enSub: "adjective / adverb (-le → -ly)", sv: "bekväm / bekvämt", svSub: "We've lived so comfortably in this house." },
+      { id: "a2", category: "adj", en: "shy / shyly", enSub: "adjective / adverb", sv: "blyg / blygt", svSub: "They looked shyly at one another." },
+      { id: "a3", category: "adj", en: "careful / carefully", enSub: "adjective / adverb (-l + -ly → -lly)", sv: "försiktig / försiktigt", svSub: "Be careful! Handle this mirror carefully." },
+      { id: "a4", category: "adj", en: "slow / slowly", enSub: "adjective / adverb", sv: "långsam / långsamt", svSub: "The car moved slowly down the road." },
+      { id: "a5", category: "adj", en: "angry / angrily", enSub: "adjective / adverb (-y → -ily)", sv: "arg / argt", svSub: "He was angry and looked at me angrily." },
+      { id: "a6", category: "adj", en: "heavy / heavily", enSub: "adjective / adverb (-y → -ily)", sv: "tung / tungt", svSub: "I collapsed heavily onto the ground." },
+      { id: "a7", category: "adj", en: "easy / easily", enSub: "adjective / adverb (-y → -ily)", sv: "lätt, enkel / lätt, enkelt", svSub: "You'll solve this problem easily." },
+      { id: "a8", category: "adj", en: "beautiful / beautifully", enSub: "adjective / adverb (-l + -ly → -lly)", sv: "vacker / vackert", svSub: "The room was beautifully furnished." },
+      { id: "a9", category: "adj", en: "simple / simply", enSub: "adjective / adverb (-le → -ly)", sv: "enkel / enkelt, helt enkelt", svSub: "This question is simply too complicated." },
+      { id: "a10", category: "adj", en: "whole / wholly", enSub: "adjective / adverb (drops -e)", sv: "hel / helt, helt och hållet", svSub: "I'm wholly in favour of the new government." },
+      { id: "a11", category: "adj", en: "immediate / immediately", enSub: "adjective / adverb", sv: "omedelbar / omedelbart", svSub: "I hope they will make changes immediately." },
+      { id: "a12", category: "adj", en: "long / long", enSub: "adjective / irregular adverb (same form)", sv: "lång / länge, långt", svSub: "It's a long way home." },
+      { id: "a13", category: "adj", en: "perfect / perfectly", enSub: "adjective / adverb", sv: "perfekt / perfekt", svSub: "This shirt fits perfectly." },
+      { id: "a14", category: "adj", en: "early / early", enSub: "adjective / irregular adverb (same form)", sv: "tidig / tidigt", svSub: "We left early in the morning." }
+    ];
+
+    // =========================================================================
+    // EXERCISE DATA, ANSWER KEYS & BILINGUAL HINTS
+    // =========================================================================
+
+    const DATA = {
+      // Part 1: Words from the text (14 items)
+      part1: [
+        {
+          id: 1, before: "He is a", hint: "rastlös", after: "person.", answers: ["restless"],
+          clue: {
+            en: "Part of speech: Adjective (describes 'person'). Ends in -less (without rest). Used in the story when Ishmael walks around unable to sleep.",
+            sv: "Ordklass: Adjektiv (beskriver 'person'). Slutar på -less (utan vila). Används i texten när Ishmael vandrar omkring utan att kunna sova."
+          }
+        },
+        {
+          id: 2, before: "The soldiers", hint: "tillfångatog", after: "ten rebels.", answers: ["captured"],
+          clue: {
+            en: "Part of speech: Verb in the past tense (ends in -ed). Base form: capture. Means taking prisoners during a raid.",
+            sv: "Ordklass: Verb i preteritum (dåtid, slutar på -ed). Grundform: capture. Handlar om att ta fångar vid en räd."
+          }
+        },
+        {
+          id: 3, before: "The child soldiers", hint: "försvann", after: "into the jungle.", answers: ["disappeared", "vanished"],
+          clue: {
+            en: "Part of speech: Verb in the past tense (ends in -ed). Base form: disappear (the opposite of appear).",
+            sv: "Ordklass: Verb i preteritum (slutar på -ed). Grundform: disappear (motsatsen till appear)."
+          }
+        },
+        {
+          id: 4, before: "Ishmael", hint: "slumrade till", after: "while he was guarding the camp.", answers: ["dozed off", "nodded off"],
+          clue: {
+            en: "Phrasal verb in the past tense (two words). Base form: doze off. In the story, rebels sit against walls dozing off.",
+            sv: "Partikelverb i preteritum (två ord). Grundform: doze off. I texten sitter rebellerna mot väggarna och slumrar till."
+          }
+        },
+        {
+          id: 5, before: "Running through the forest gave him a", hint: "oerhörd", after: "rush of energy.", answers: ["tremendous", "huge", "enormous"],
+          clue: {
+            en: "Part of speech: Adjective (describes 'rush of energy'). Starts with t- and is listed in the vocabulary box on the first page of the story.",
+            sv: "Ordklass: Adjektiv (beskriver 'rush of energy'). Börjar på t- och står i ordlistan till första textsidan."
+          }
+        },
+        {
+          id: 6, before: "When the soldiers", hint: "fick slut på", after: "food, water and ammunition they had to search for supplies.", answers: ["ran out of"],
+          clue: {
+            en: "Phrasal verb in the past tense (three words). Present tense is 'run out of', past tense is 'r_n out of'.",
+            sv: "Uttryck/partikelverb i preteritum (tre ord). Presens är 'run out of', dåtid blir 'r_n out of'."
+          }
+        },
+        {
+          id: 7, before: "Ishmael's daily activities were", hint: "ersattes", after: "by more soldierly things.", answers: ["replaced"],
+          clue: {
+            en: "Part of speech: Verb in passive/past participle form (ends in -ed). Base form: replace.",
+            sv: "Ordklass: Verb i passiv form/preteritum (slutar på -ed). Grundform: replace."
+          }
+        },
+        {
+          id: 8, before: "The rebels were", hint: "samlades ihop", after: "by the child soldiers.", answers: ["rounded up", "gathered"],
+          clue: {
+            en: "Phrasal verb in passive form (two words). Base form: round up. Used in the story when civilians are gathered together in the village.",
+            sv: "Partikelverb i passiv form (två ord). Grundform: round up. Används i texten när civila samlas ihop i byn."
+          }
+        },
+        {
+          id: 9, before: "They shot him", hint: "på nära håll", after: ".", answers: ["at close range", "point-blank", "point blank"],
+          clue: {
+            en: "Prepositional phrase (three words: at + close + range). Describes how the corporal shot the prisoner.",
+            sv: "Fast prepositionsfras (tre ord: at + nära + räckvidd). Beskriver hur korpralen sköt fången."
+          }
+        },
+        {
+          id: 10, before: "He", hint: "lyfte", after: "his arm and shouted in anger.", answers: ["raised", "lifted"],
+          clue: {
+            en: "Part of speech: Verb in the past tense (ends in -ed). Base form: raise (found in the word list on the last page).",
+            sv: "Ordklass: Verb i preteritum (slutar på -ed). Grundform: raise (finns i ordlistan på sista sidan)."
+          }
+        },
+        {
+          id: 11, before: "The lieutenant", hint: "meddelade", after: "the new orders.", answers: ["announced"],
+          clue: {
+            en: "Part of speech: Verb in the past tense (ends in -ed). Base form: announce (found in the word list on page 20).",
+            sv: "Ordklass: Verb i preteritum (slutar på -ed). Grundform: announce (finns i ordlistan på sidan 20)."
+          }
+        },
+        {
+          id: 12, before: "Despite the heavy fighting he didn't feel", hint: "ångerfull", after: ".", answers: ["remorseful", "regretful", "sorry"],
+          clue: {
+            en: "Part of speech: Adjective ending in -ful (formed from the noun 'remorse' = regret/guilt).",
+            sv: "Ordklass: Adjektiv som slutar på -ful (av substantivet 'remorse' = ånger)."
+          }
+        },
+        {
+          id: 13, before: "They found a large", hint: "mängd", after: "of food and supplies in the camp.", answers: ["amount", "quantity"],
+          clue: {
+            en: "Part of speech: Noun (starts with a-). Found in the word list on page 20 (translates to 'mängd').",
+            sv: "Ordklass: Substantiv (börjar på a-). Finns i ordlistan på sidan 20 (betyder 'mängd')."
+          }
+        },
+        {
+          id: 14, before: "His sight became", hint: "suddig", after: ".", answers: ["blurred", "blurry"],
+          clue: {
+            en: "Part of speech: Adjective (describes 'sight'). Starts with b- and means unclear or out of focus.",
+            sv: "Ordklass: Adjektiv (beskriver 'sight'). Börjar på b- och betyder otydlig eller suddig."
+          }
+        }
+      ],
+
+      // Part 2a: Adjectives & Adverbs Table (14 rows x 2 inputs = 28 points)
+      part2a: [
+        {
+          num: 1, adj: "comfortable", adv: ["comfortably"], swe: ["bekväm / bekvämt", "bekväm", "bekvämt"], displaySwe: "bekväm / bekvämt",
+          clue: {
+            en: "Spelling rule: Adjectives ending in -le drop the -e and add -y (comfortable → comfortably). Swedish: bekväm / bekvämt.",
+            sv: "Stavningsregel: Adjektiv som slutar på -le tappar -e och får -y (comfortable → comfortably). Svenska: bekväm / bekvämt."
+          }
+        },
+        {
+          num: 2, adj: "shy", adv: ["shyly"], swe: ["blyg / blygt", "blyg", "blygt"], displaySwe: "blyg / blygt",
+          clue: {
+            en: "Spelling rule: Short one-syllable words ending in -y keep the y and simply add -ly (shy → shyly). Swedish: blyg / blygt.",
+            sv: "Stavningsregel: Kort enstavigt ord på -y behåller y:et och lägger bara till -ly (shy → shyly). Svenska: blyg / blygt."
+          }
+        },
+        {
+          num: 3, adj: "careful", adv: ["carefully"], swe: ["försiktig / försiktigt", "försiktig", "försiktigt"], displaySwe: "försiktig / försiktigt",
+          clue: {
+            en: "Spelling rule: Already ends in -l, so adding -ly creates a double l (-lly: carefully). Swedish: försiktig / försiktigt.",
+            sv: "Stavningsregel: Slutar redan på -l, och när vi lägger till -ly blir det dubbelt l (-lly). Svenska: försiktig / försiktigt."
+          }
+        },
+        {
+          num: 4, adj: "slow", adv: ["slowly"], swe: ["långsam / långsamt", "långsam", "långsamt"], displaySwe: "långsam / långsamt",
+          clue: {
+            en: "Spelling rule: Standard regular formation: simply add -ly to the adjective (slow → slowly). Swedish: långsam / långsamt.",
+            sv: "Stavningsregel: Vanlig regelbunden bildning: lägg bara till -ly på adjektivet. Svenska: långsam / långsamt."
+          }
+        },
+        {
+          num: 5, adj: "angry", adv: ["angrily"], swe: ["arg / argt", "arg", "argt"], displaySwe: "arg / argt",
+          clue: {
+            en: "Spelling rule: Consonant + y changes to -ily (angry → angrily). Swedish: arg / argt.",
+            sv: "Stavningsregel: Konsonant + y ändras till -ily (angry → angrily). Svenska: arg / argt."
+          }
+        },
+        {
+          num: 6, adj: "heavy", adv: ["heavily"], swe: ["tung / tungt", "tung", "tungt"], displaySwe: "tung / tungt",
+          clue: {
+            en: "Spelling rule: Consonant + y changes to -ily (heavy → heavily). Swedish: tung / tungt.",
+            sv: "Stavningsregel: Konsonant + y ändras till -ily (heavy → heavily). Svenska: tung / tungt."
+          }
+        },
+        {
+          num: 7, adj: "easy", adv: ["easily"], swe: ["lätt, enkel / lätt, enkelt", "lätt / lätt", "enkel / enkelt", "lätt", "enkel", "enkelt"], displaySwe: "lätt, enkel / lätt, enkelt",
+          clue: {
+            en: "Spelling rule: Consonant + y changes to -ily (easy → easily). Swedish: lätt, enkel / lätt, enkelt.",
+            sv: "Stavningsregel: Konsonant + y ändras till -ily (easy → easily). Svenska: lätt, enkel / lätt, enkelt."
+          }
+        },
+        {
+          num: 8, adj: "beautiful", adv: ["beautifully"], swe: ["vacker / vackert", "vacker", "vackert"], displaySwe: "vacker / vackert",
+          clue: {
+            en: "Spelling rule: Ends in -l + -ly → double l (-lly: beautifully). Swedish: vacker / vackert.",
+            sv: "Stavningsregel: Slutar på -l + -ly → dubbel-l (-lly: beautifully). Svenska: vacker / vackert."
+          }
+        },
+        {
+          num: 9, adj: "simple", adv: ["simply"], swe: ["enkel / enkelt, helt enkelt", "enkel / enkelt", "enkel", "enkelt", "helt enkelt"], displaySwe: "enkel / enkelt, helt enkelt",
+          clue: {
+            en: "Spelling rule: Ends in -le → replace -le with -ly (simple → simply). Swedish: enkel / enkelt, helt enkelt.",
+            sv: "Stavningsregel: Slutar på -le → byt ut -le mot -ly (simple → simply). Svenska: enkel / enkelt, helt enkelt."
+          }
+        },
+        {
+          num: 10, adj: "whole", adv: ["wholly"], swe: ["hel / helt, helt och hållet", "hel / helt", "hel", "helt", "helt och hållet"], displaySwe: "hel / helt, helt och hållet",
+          clue: {
+            en: "Spelling rule: Exception! Drop the final -e before adding -ly (whole → wholly). Swedish: hel / helt, helt och hållet.",
+            sv: "Stavningsregel: Undantag! Slutar på -e som tas bort före -ly (whole → wholly). Svenska: hel / helt och hållet."
+          }
+        },
+        {
+          num: 11, adj: "immediate", adv: ["immediately"], swe: ["omedelbar / omedelbart", "omedelbar", "omedelbart", "genast"], displaySwe: "omedelbar / omedelbart",
+          clue: {
+            en: "Spelling rule: Keep the final -e and add -ly (immediate → immediately). Swedish: omedelbar / omedelbart.",
+            sv: "Stavningsregel: Behåller sitt -e och lägger till -ly (immediate → immediately). Svenska: omedelbar / omedelbart."
+          }
+        },
+        {
+          num: 12, adj: "long", adv: ["long", "longly"], swe: ["lång / länge, långt", "lång / länge", "lång / långt", "lång", "länge", "långt"], displaySwe: "lång / länge, långt",
+          clue: {
+            en: "Irregular adverb! 'Long' keeps the same form as an adverb (e.g., 'wait long'). Swedish: lång / länge, långt.",
+            sv: "Oregelbundet adverb! 'Long' har samma form som adverb (t.ex. 'wait long') och betyder då 'länge'. Svenska: lång / länge, långt."
+          }
+        },
+        {
+          num: 13, adj: "perfect", adv: ["perfectly"], swe: ["perfekt / perfekt", "perfekt"], displaySwe: "perfekt / perfekt",
+          clue: {
+            en: "Spelling rule: Regular formation: add -ly (perfect → perfectly). Swedish: perfekt / perfekt.",
+            sv: "Stavningsregel: Regelbunden bildning: lägg till -ly (perfect → perfectly). Svenska: perfekt / perfekt."
+          }
+        },
+        {
+          num: 14, adj: "early", adv: ["early"], swe: ["tidig / tidigt", "tidig", "tidigt"], displaySwe: "tidig / tidigt",
+          clue: {
+            en: "Irregular adverb! Already ends in -ly as an adjective and does not change as an adverb (early → early). Swedish: tidig / tidigt.",
+            sv: "Oregelbundet adverb! Slutar redan på -ly som adjektiv och ändras därför inte som adverb (early → early). Svenska: tidig / tidigt."
+          }
+        }
+      ],
+
+      // Part 2b: Fill in the blanks (20 sentences, 25 blanks total)
+      part2b: [
+        {
+          num: 1, parts: ["We left ", { hint: "tidigt", answers: ["early"] }, " in the morning."],
+          clue: {
+            en: "Describes the verb 'left' (when we left) → Adverb needed. Remember that 'early' has the exact same form as adjective and adverb!",
+            sv: "Beskriver verbet 'left' (när vi åkte) → Adverb krävs. Kom ihåg att 'early' har samma form som adjektiv och adverb!"
+          }
+        },
+        {
+          num: 2, parts: ["He was ", { hint: "arg", answers: ["angry"] }, " and looked at me ", { hint: "argt", answers: ["angrily"] }, "."],
+          clue: {
+            en: "Blank 1 describes 'He' (how he was) → Adjective (angry). Blank 2 describes the verb 'looked' (how he looked) → Adverb (angrily).",
+            sv: "Lucka 1 beskriver 'He' (hur han var) → Adjektiv (angry). Lucka 2 beskriver verbet 'looked' (hur han tittade) → Adverb (angrily)."
+          }
+        },
+        {
+          num: 3, parts: ["The room was ", { hint: "vackert", answers: ["beautifully"] }, " furnished."],
+          clue: {
+            en: "Describes the past participle/adjective 'furnished' (how it was furnished) → Adverb needed (-lly).",
+            sv: "Beskriver perfekt particip/adjektivet 'furnished' (hur det var möblerat) → Adverb krävs (-lly)."
+          }
+        },
+        {
+          num: 4, parts: ["This chair is really ", { hint: "bekväm", answers: ["comfortable"] }, " and would fit my apartment ", { hint: "fullständigt", answers: ["completely", "wholly", "perfectly"] }, "."],
+          clue: {
+            en: "Blank 1 describes the noun 'chair' → Adjective. Blank 2 describes the verb 'would fit' (how it would fit) → Adverb (completely / wholly / perfectly).",
+            sv: "Lucka 1 beskriver substantivet 'chair' → Adjektiv. Lucka 2 beskriver verbet 'would fit' (hur den skulle passa) → Adverb (completely / wholly / perfectly)."
+          }
+        },
+        {
+          num: 5, parts: ["It's a ", { hint: "lång", answers: ["long"] }, " way home."],
+          clue: {
+            en: "Describes the noun 'way' (a long way) → Adjective needed.",
+            sv: "Beskriver substantivet 'way' (en lång väg) → Adjektiv krävs."
+          }
+        },
+        {
+          num: 6, parts: ["Be ", { hint: "försiktig", answers: ["careful"] }, " when you use that carving knife."],
+          clue: {
+            en: "Comes after 'Be' and describes the subject (you) → Adjective needed (careful, one l).",
+            sv: "Står efter 'Be' och beskriver subjektet (du) → Adjektiv krävs (careful, ett l)."
+          }
+        },
+        {
+          num: 7, parts: ["", { hint: "lyckligtvis", answers: ["happily", "fortunately", "luckily"] }, " no one was injured in the accident."],
+          clue: {
+            en: "Modifies the whole sentence (sentence adverb at the start of the sentence) → Adverb needed (Happily, capitalized).",
+            sv: "Beskriver hela meningen (satsadverbial i början av meningen) → Adverb krävs (Happily, med stor bokstav)."
+          }
+        },
+        {
+          num: 8, parts: ["You'll solve this problem ", { hint: "lätt", answers: ["easily"] }, " if you just get stuck into it."],
+          clue: {
+            en: "Describes the verb 'solve' (how you will solve the problem) → Adverb needed (-ily).",
+            sv: "Beskriver verbet 'solve' (hur du löser problemet) → Adverb krävs (-ily)."
+          }
+        },
+        {
+          num: 9, parts: ["I'm ", { hint: "helt och hållet", answers: ["wholly", "completely"] }, " in favour of the new government and I hope they will make changes ", { hint: "omedelbart", answers: ["immediately"] }, "."],
+          clue: {
+            en: "Blank 1 modifies the phrase 'in favour of' → Adverb (wholly). Blank 2 describes the verb 'make changes' (when) → Adverb (immediately).",
+            sv: "Lucka 1 förstärker uttrycket 'in favour of' → Adverb (wholly). Lucka 2 beskriver verbet 'make changes' (när) → Adverb (immediately)."
+          }
+        },
+        {
+          num: 10, parts: ["This question is ", { hint: "helt enkelt", answers: ["simply"] }, " too complicated for me to answer now."],
+          clue: {
+            en: "Describes 'too complicated' (how complicated the question is) → Adverb needed (simply).",
+            sv: "Beskriver 'too complicated' (hur komplicerad frågan är) → Adverb krävs (simply)."
+          }
+        },
+        {
+          num: 11, parts: ["I was so tired after the run that I collapsed ", { hint: "tungt", answers: ["heavily"] }, " onto the ground."],
+          clue: {
+            en: "Describes the verb 'collapsed' (how I collapsed) → Adverb needed (-ily).",
+            sv: "Beskriver verbet 'collapsed' (hur jag föll ihop) → Adverb krävs (-ily)."
+          }
+        },
+        {
+          num: 12, parts: ["The financial crisis had an ", { hint: "omedelbar", answers: ["immediate"] }, " effect on people's shopping habits."],
+          clue: {
+            en: "Comes before and describes the noun 'effect' → Adjective needed.",
+            sv: "Står före och beskriver substantivet 'effect' → Adjektiv krävs."
+          }
+        },
+        {
+          num: 13, parts: ["The car moved ", { hint: "långsamt", answers: ["slowly"] }, " down the road."],
+          clue: {
+            en: "Describes the verb 'moved' (how the car moved) → Adverb needed (-ly).",
+            sv: "Beskriver verbet 'moved' (hur bilen rörde sig) → Adverb krävs (-ly)."
+          }
+        },
+        {
+          num: 14, parts: ["I was a bit ", { hint: "blyg", answers: ["shy"] }, " when I was a boy."],
+          clue: {
+            en: "Comes after 'was' and describes the subject 'I' → Adjective needed.",
+            sv: "Står efter 'was' och beskriver subjektet 'I' → Adjektiv krävs."
+          }
+        },
+        {
+          num: 15, parts: ["Handle this mirror ", { hint: "försiktigt", answers: ["carefully"] }, " please!"],
+          clue: {
+            en: "Describes the verb 'Handle' (how you should handle the mirror) → Adverb needed (-lly).",
+            sv: "Beskriver verbet 'Handle' (hur du ska hantera spegeln) → Adverb krävs (-lly)."
+          }
+        },
+        {
+          num: 16, parts: ["We've lived so ", { hint: "bekvämt", answers: ["comfortably"] }, " in this ", { hint: "vacker", answers: ["beautiful"] }, " house."],
+          clue: {
+            en: "Blank 1 describes the verb 'lived' (how we have lived) → Adverb. Blank 2 describes the noun 'house' → Adjective.",
+            sv: "Lucka 1 beskriver verbet 'lived' (hur vi har bott) → Adverb. Lucka 2 beskriver substantivet 'house' → Adjektiv."
+          }
+        },
+        {
+          num: 17, parts: ["This shirt fits ", { hint: "perfekt", answers: ["perfectly"] }, " and I'm really ", { hint: "glad", answers: ["happy"] }, " I bought it."],
+          clue: {
+            en: "Blank 1 describes the verb 'fits' (how the shirt fits) → Adverb. Blank 2 describes 'I' (how I feel) → Adjective.",
+            sv: "Lucka 1 beskriver verbet 'fits' (hur skjortan sitter) → Adverb. Lucka 2 beskriver 'I' (hur jag känner mig) → Adjektiv."
+          }
+        },
+        {
+          num: 18, parts: ["They looked ", { hint: "blygt", answers: ["shyly"] }, " at one another."],
+          clue: {
+            en: "Describes the verb 'looked' (how they looked at each other) → Adverb needed (shyly).",
+            sv: "Beskriver verbet 'looked' (hur de tittade på varandra) → Adverb krävs (shyly)."
+          }
+        },
+        {
+          num: 19, parts: ["This gives us a ", { hint: "hel", answers: ["whole"] }, " new world of possibilities."],
+          clue: {
+            en: "Describes the noun phrase 'new world' (a whole new world) → Adjective needed.",
+            sv: "Beskriver substantivfrasen 'new world' (en hel ny värld) → Adjektiv krävs."
+          }
+        },
+        {
+          num: 20, parts: ["This table is not at all ", { hint: "tung", answers: ["heavy"] }, " and moving it would be a ", { hint: "enkel", answers: ["simple", "easy"] }, " job."],
+          clue: {
+            en: "Blank 1 describes the noun 'table' → Adjective (heavy). Blank 2 describes the noun 'job' → Adjective (simple / easy).",
+            sv: "Lucka 1 beskriver substantivet 'table' → Adjektiv (heavy). Lucka 2 beskriver substantivet 'job' → Adjektiv (simple / easy)."
+          }
+        }
+      ],
+
+      // Part 3: Translations of 'bli' (15 items)
+      part3: [
+        {
+          num: 1, before: "They met in high school and quickly", options: ["became", "turned"], correct: "became", after: "good friends.",
+          clue: {
+            en: "Rule: General change or development (becoming friends) → 'become' (past tense: became).",
+            sv: "Regel: Vanlig förändring/utveckling (bli vänner) → 'become' (preteritum: became)."
+          }
+        },
+        {
+          num: 2, before: "The concert", options: ["became", "was"], correct: "was", after: "a great success.",
+          clue: {
+            en: "Rule: Describing a finished event where there is no ongoing transformation ('was a success') → use 'be' (was).",
+            sv: "Regel: Efter avslutade händelser som 'blev en succé' (inget pågående tillståndsskifte) används 'be' (was) på engelska."
+          }
+        },
+        {
+          num: 3, before: "\"As you", options: ["grow", "go"], correct: "grow", after: "older you begin to understand,\" the corporal said.",
+          clue: {
+            en: "Rule: Slow, gradual change over time ('bli äldre') → 'grow older'.",
+            sv: "Regel: Långsam förändring över tid ('bli äldre') → 'grow older'."
+          }
+        },
+        {
+          num: 4, before: "I", options: ["fell", "turned"], correct: "fell", after: "ill on the first day of our holiday in Greece last summer.",
+          clue: {
+            en: "Rule: Fixed expression for becoming sick ('bli sjuk') → 'fall ill' (past tense: fell ill).",
+            sv: "Regel: Fast uttryck för att insjukna ('bli sjuk') → 'fall ill' (preteritum: fell ill)."
+          }
+        },
+        {
+          num: 5, before: "My father", options: ["turned", "became"], correct: "turned", after: "50 yesterday.",
+          clue: {
+            en: "Rule: Fixed expression for birthdays/age ('fylla/bli 50') → 'turn 50'.",
+            sv: "Regel: Fast uttryck vid födelsedagar/ålder ('fylla/bli 50') → 'turn 50'."
+          }
+        },
+        {
+          num: 6, before: "He", options: ["became", "went"], correct: "went", after: "deaf because of the explosion.",
+          clue: {
+            en: "Rule: Fixed expression for losing a sense/physical change ('bli döv/blind') → 'go deaf' (past tense: went).",
+            sv: "Regel: Fast uttryck vid förlust av sinne/fysisk förändring ('bli döv/blind') → 'go deaf' (preteritum: went)."
+          }
+        },
+        {
+          num: 7, before: "\"I want to", options: ["make", "become"], correct: "become", after: "a doctor,\" one of Ishmael's friends said.",
+          clue: {
+            en: "Rule: For professions and titles ('bli läkare'), use the standard verb 'become'.",
+            sv: "Regel: Vid yrken och titlar ('bli läkare') används standardordet 'become'."
+          }
+        },
+        {
+          num: 8, before: "I won't help you with the gardening because I don't want to", options: ["become", "get"], correct: "get", after: "dirty.",
+          clue: {
+            en: "Rule: Informal/everyday language with an adjective ('bli smutsig') → 'get dirty'.",
+            sv: "Regel: Vardagligt/informellt språk tillsammans med ett adjektiv ('bli smutsig') → 'get dirty'."
+          }
+        },
+        {
+          num: 9, before: "He", options: ["grew", "turned"], correct: "turned", after: "pale when he was told the truth.",
+          clue: {
+            en: "Rule: Fixed expression for sudden change in facial color ('bli blek') → 'turn pale'.",
+            sv: "Regel: Fast uttryck vid plötslig ansiktsfärg ('bli blek') → 'turn pale'."
+          }
+        },
+        {
+          num: 10, before: "This pie has", options: ["gone", "turned"], correct: "gone", after: "bad.",
+          clue: {
+            en: "Rule: Fixed expression when food spoils/rots → 'go bad' (past participle: gone bad).",
+            sv: "Regel: Fast uttryck när mat blir dålig/rutten → 'go bad' (supinum: gone bad)."
+          }
+        },
+        {
+          num: 11, before: "I", options: ["became", "was"], correct: "was", after: "surprised when I heard about you quitting your job.",
+          clue: {
+            en: "Rule: With certain adjectives like 'surprised' ('bli förvånad'), English uses 'be' (was).",
+            sv: "Regel: Med adjektiv som 'surprised' (bli förvånad) används 'be' (was) på engelska."
+          }
+        },
+        {
+          num: 12, before: "I think this milk has", options: ["fallen", "gone"], correct: "gone", after: "sour.",
+          clue: {
+            en: "Rule: Fixed expression when milk spoils ('bli sur') → 'go sour' (past participle: gone sour).",
+            sv: "Regel: Fast uttryck när mjölk surnar ('bli sur') → 'go sour' (supinum: gone sour)."
+          }
+        },
+        {
+          num: 13, before: "You'll", options: ["make", "turn"], correct: "make", after: "an excellent pilot.",
+          clue: {
+            en: "Rule: Fixed expression meaning someone is well-suited for a role/job ('bli en utmärkt pilot') → 'make a good/excellent...'.",
+            sv: "Regel: Fast uttryck när någon passar utmärkt i en roll/yrke ('bli en utmärkt pilot') → 'make a good/excellent...'."
+          }
+        },
+        {
+          num: 14, before: "I just want you to", options: ["be", "become"], correct: "be", after: "happy.",
+          clue: {
+            en: "Rule: Referring to the future/a wish emphasizing a state rather than a gradual process ('bli/vara lycklig') → 'be'.",
+            sv: "Regel: Om framtiden/önskan där det inte betonar en process utan ett tillstånd ('bli/vara lycklig') → 'be'."
+          }
+        },
+        {
+          num: 15, before: "Why did you do that? Have you", options: ["become", "gone"], correct: "gone", after: "mad?",
+          clue: {
+            en: "Rule: Fixed expression for losing one's mind ('bli galen') → 'go mad' (past participle: gone mad).",
+            sv: "Regel: Fast uttryck för att bli galen/tokig ('bli galen') → 'go mad' (supinum: gone mad)."
+          }
+        }
+      ]
+    };
+
+    // Dynamically calculate exact max points across all parts (14 + 53 + 15 = 82)
+    const MAX_PART1 = DATA.part1.length;
+    const MAX_PART2 = (DATA.part2a.length * 2) + DATA.part2b.reduce((acc, q) => acc + q.parts.filter(p => typeof p !== "string").length, 0);
+    const MAX_PART3 = DATA.part3.length;
+    const TOTAL_MAX_SCORE = MAX_PART1 + MAX_PART2 + MAX_PART3;
+
+    // Application State
+    let appState = {
+      lang: "en",
+      activeTab: "tab-0",
+      studentName: "",
+      flashcards: {
+        filter: "all",       // 'all' | 'story' | 'adj' | 'practice'
+        direction: "en-sv",  // 'en-sv' | 'sv-en'
+        ratings: {}          // { [cardId]: 'known' | 'practice' }
+      },
+      part1: {},
+      part2a: {},
+      part2b: {},
+      part3: {},
+      checked: { part1: false, part2: false, part3: false },
+      showKey: { part1: false, part2: false, part3: false }
+    };
+
+    // Runtime flashcard deck state
+    let fcDeck = [...FLASHCARDS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    const STORAGE_KEY = "vidar_ljung_behind_the_gun_v1";
+
+    // =========================================================================
+    // INITIALIZATION & LANGUAGE SWITCHING
+    // =========================================================================
+
+    function init() {
+      loadState();
+      buildFlashcardDeck(false);
+      renderReferenceWordList();
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      restoreInputsFromState();
+      applyLanguageUI();
+      updateAllScores(false);
+      switchTab(appState.activeTab || "tab-0");
+      setupKeyboardShortcuts();
+    }
+
+    function setLanguage(lang) {
+      if (lang !== "en" && lang !== "sv") return;
+      appState.lang = lang;
+      saveState();
+      applyLanguageUI();
+
+      // Re-render visible feedback messages in new language
+      if (appState.checked.part1) checkPart1(false);
+      if (appState.checked.part2) checkPart2(false);
+      if (appState.checked.part3) checkPart3(false);
+    }
+
+    function applyLanguageUI() {
+      const lang = appState.lang || "en";
+      const t = I18N[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      // Language toggle button active styling
+      const btnEn = document.getElementById("lang-btn-en");
+      const btnSv = document.getElementById("lang-btn-sv");
+      if (lang === "en") {
+        btnEn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#083A22] text-white shadow-2xs";
+        btnSv.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-[#083A22] hover:bg-white/60";
+      } else {
+        btnSv.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#083A22] text-white shadow-2xs";
+        btnEn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-[#083A22] hover:bg-white/60";
+      }
+
+      // Header & Navigation
+      document.getElementById("ui-badge").textContent = t.badge;
+      document.getElementById("ui-saved-text").textContent = t.savedText;
+      document.getElementById("ui-main-title").textContent = t.mainTitle;
+      document.getElementById("ui-score-label").textContent = t.scoreLabel;
+      document.getElementById("ui-copy-btn").textContent = t.copyBtn;
+      document.getElementById("ui-print-btn").textContent = t.printBtn;
+      document.getElementById("ui-name-label").textContent = t.nameLabel;
+      document.getElementById("student-name").placeholder = t.namePlaceholder;
+      document.getElementById("btn-tab-0").textContent = t.tabFlashcards;
+      document.getElementById("btn-all").textContent = t.showAllTab;
+      document.getElementById("ui-hint-banner").innerHTML = t.hintBanner;
+
+      // Print labels
+      document.getElementById("print-label-name").textContent = t.printNameLabel;
+      document.getElementById("print-label-date").textContent = t.printDateLabel;
+      document.getElementById("print-label-score").textContent = t.printScoreLabel;
+
+      // Flashcards UI
+      document.getElementById("ui-fc-tag").innerHTML = `<span>🌿</span> ${t.fcTag}`;
+      document.getElementById("ui-fc-title").textContent = t.fcTitle;
+      document.getElementById("ui-fc-desc").innerHTML = t.fcDesc;
+      document.getElementById("ui-fc-start-btn").textContent = t.fcStartBtn;
+      document.getElementById("fc-filter-all").textContent = t.fcFilterAll;
+      document.getElementById("fc-filter-story").textContent = t.fcFilterStory;
+      document.getElementById("fc-filter-adj").textContent = t.fcFilterAdj;
+      const practiceCount = Object.values(appState.flashcards.ratings || {}).filter(r => r === "practice").length;
+      document.getElementById("fc-filter-practice").innerHTML = `${t.fcFilterPracticePrefix} (<span id="fc-practice-count">${practiceCount}</span>)`;
+      document.getElementById("ui-fc-dir-label").textContent = appState.flashcards.direction === "en-sv" ? t.fcDirEnSv : t.fcDirSvEn;
+      document.getElementById("ui-fc-shuffle").textContent = t.fcShuffle;
+      document.getElementById("ui-fc-reset").textContent = t.fcReset;
+      document.getElementById("ui-fc-card-counter-label").textContent = t.fcCardLabel;
+      document.getElementById("ui-fc-known-label").textContent = t.fcKnownLabel;
+      document.getElementById("ui-fc-tap-flip").textContent = t.fcTapFlip;
+      document.getElementById("ui-fc-rate-prompt").textContent = t.fcRatePrompt;
+      document.getElementById("ui-fc-prev").textContent = t.fcPrev;
+      document.getElementById("ui-fc-flip-btn").textContent = t.fcFlipBtn;
+      document.getElementById("ui-fc-next").textContent = t.fcNext;
+      document.getElementById("ui-fc-practice-btn").textContent = t.fcPracticeBtn;
+      document.getElementById("ui-fc-know-btn").textContent = t.fcKnowBtn;
+
+      const refGrid = document.getElementById("fc-reference-grid");
+      document.getElementById("ui-fc-list-toggle").textContent = refGrid.classList.contains("hidden") ? t.fcListShow : t.fcListHide;
+
+      renderCurrentFlashcard();
+
+      // Part 1
+      document.getElementById("ui-p1-tag").textContent = t.p1Tag;
+      document.getElementById("ui-p1-desc").textContent = t.p1Desc;
+      document.getElementById("ui-check-p1").textContent = t.checkBtn;
+      document.getElementById("key-btn-part1").textContent = appState.showKey.part1 ? t.hideKeyBtn : t.showKeyBtn;
+      document.getElementById("ui-reset-p1").textContent = t.resetBtn;
+      DATA.part1.forEach(item => {
+        const inp = document.getElementById(`p1-q-${item.id}`);
+        if (inp) inp.placeholder = t.p1InputPlaceholder;
+      });
+
+      // Part 2
+      document.getElementById("ui-p2-tag").textContent = t.p2Tag;
+      document.getElementById("ui-p2-desc").textContent = t.p2Desc;
+      document.getElementById("ui-p2-gram-title").textContent = t.p2GramTitle;
+      document.getElementById("ui-p2-gram-body").innerHTML = t.p2GramBody;
+      document.getElementById("ui-p2a-desc").textContent = t.p2aDesc;
+      document.getElementById("ui-p2a-help-col").textContent = t.p2aHelpCol;
+      document.getElementById("ui-p2a-ex-label").textContent = t.p2aExLabel;
+      document.getElementById("ui-p2b-desc").textContent = t.p2bDesc;
+      document.getElementById("ui-check-p2").textContent = t.checkP2Btn;
+      document.getElementById("key-btn-part2").textContent = appState.showKey.part2 ? t.hideKeyBtn : t.showKeyBtn;
+      document.getElementById("ui-reset-p2").textContent = t.resetBtn;
+      DATA.part2a.forEach(row => {
+        const advInp = document.getElementById(`p2a-adv-${row.num}`);
+        const sweInp = document.getElementById(`p2a-swe-${row.num}`);
+        if (advInp) advInp.placeholder = t.p2aAdvPlaceholder;
+        if (sweInp) sweInp.placeholder = t.p2aSwePlaceholder;
+      });
+
+      // Part 3
+      document.getElementById("ui-p3-tag").textContent = t.p3Tag;
+      document.getElementById("ui-p3-desc").innerHTML = t.p3Desc;
+      document.getElementById("ui-p3-rule-title").innerHTML = t.p3RuleTitle;
+      document.getElementById("ui-p3-rule-body").innerHTML = t.p3RuleBody;
+      document.getElementById("ui-p3-subhead").textContent = t.p3Subhead;
+      document.getElementById("ui-p3-subdesc").innerHTML = t.p3Subdesc;
+      document.getElementById("ui-check-p3").textContent = t.checkBtn;
+      document.getElementById("key-btn-part3").textContent = appState.showKey.part3 ? t.hideKeyBtn : t.showKeyBtn;
+      document.getElementById("ui-reset-p3").textContent = t.resetBtn;
+
+      // Modal
+      document.getElementById("ui-modal-title").textContent = t.modalTitle;
+      document.getElementById("ui-modal-desc").textContent = t.modalDesc;
+      document.getElementById("ui-modal-cancel").textContent = t.modalCancel;
+      document.getElementById("confirm-reset-btn").textContent = t.modalConfirm;
+
+      // Update Hint Buttons & Hint Contents
+      document.querySelectorAll(".hint-toggle-btn").forEach(btn => {
+        btn.textContent = t.hintBtn;
+      });
+
+      DATA.part1.forEach(item => {
+        const box = document.getElementById(`hint-p1-${item.id}`);
+        if (box) box.innerHTML = `<strong>${t.hintPrefixHelp}</strong> ${item.clue[lang]}`;
+      });
+
+      DATA.part2a.forEach(row => {
+        const box = document.getElementById(`hint-p2a-${row.num}`);
+        if (box) box.innerHTML = `<strong>${t.hintPrefixHelp}</strong> ${row.clue[lang]}`;
+      });
+
+      DATA.part2b.forEach(q => {
+        const box = document.getElementById(`hint-p2b-${q.num}`);
+        if (box) box.innerHTML = `<strong>${t.hintPrefixGrammar}</strong> ${q.clue[lang]}`;
+      });
+
+      DATA.part3.forEach(q => {
+        const box = document.getElementById(`hint-p3-${q.num}`);
+        if (box) box.innerHTML = `<strong>${t.hintPrefixRule}</strong> ${q.clue[lang]}`;
+      });
+
+      updateAllScores(false);
+    }
+
+    // =========================================================================
+    // FLASHCARDS ENGINE (TAB 0)
+    // =========================================================================
+
+    function buildFlashcardDeck(keepIndex = false) {
+      const filter = appState.flashcards.filter || "all";
+      const ratings = appState.flashcards.ratings || {};
+
+      if (filter === "all") {
+        fcDeck = [...FLASHCARDS];
+      } else if (filter === "story") {
+        fcDeck = FLASHCARDS.filter(c => c.category === "story");
+      } else if (filter === "adj") {
+        fcDeck = FLASHCARDS.filter(c => c.category === "adj");
+      } else if (filter === "practice") {
+        fcDeck = FLASHCARDS.filter(c => ratings[c.id] === "practice");
+      }
+
+      if (!keepIndex) {
+        fcIndex = 0;
+      } else if (fcIndex >= fcDeck.length) {
+        fcIndex = Math.max(0, fcDeck.length - 1);
+      }
+      fcFlipped = false;
+      updateFlashcardFilterButtons();
+      updateFlashcardMasteryStats();
+      renderCurrentFlashcard();
+    }
+
+    function setFlashcardFilter(filter) {
+      appState.flashcards.filter = filter;
+      saveState();
+      buildFlashcardDeck(false);
+    }
+
+    function updateFlashcardFilterButtons() {
+      const current = appState.flashcards.filter || "all";
+      const map = {
+        all: "fc-filter-all",
+        story: "fc-filter-story",
+        adj: "fc-filter-adj",
+        practice: "fc-filter-practice"
+      };
+
+      Object.entries(map).forEach(([key, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        if (key === current) {
+          btn.className = key === "practice"
+            ? "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#8C4A60] text-white shadow-2xs"
+            : "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#083A22] text-white shadow-2xs";
+        } else {
+          btn.className = key === "practice"
+            ? "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#F7EEF1] text-[#8C4A60] hover:bg-[#EFE0E5]"
+            : "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]";
+        }
+      });
+    }
+
+    function toggleFlashcardDirection() {
+      const t = I18N[appState.lang || "en"];
+      appState.flashcards.direction = appState.flashcards.direction === "en-sv" ? "sv-en" : "en-sv";
+      document.getElementById("ui-fc-dir-label").textContent = appState.flashcards.direction === "en-sv" ? t.fcDirEnSv : t.fcDirSvEn;
+      fcFlipped = false;
+      saveState();
+      renderCurrentFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      const t = I18N[appState.lang || "en"];
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+      showToast(t.fcToastShuffled);
+    }
+
+    function flipFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      const inner = document.getElementById("fc-card-inner");
+      if (inner) {
+        inner.classList.toggle("rotate-y-180", fcFlipped);
+      }
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function rateFlashcard(rating) {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcIndex];
+      if (!appState.flashcards.ratings) appState.flashcards.ratings = {};
+      appState.flashcards.ratings[card.id] = rating;
+      saveState();
+      updateFlashcardMasteryStats();
+      renderReferenceWordList();
+
+      if (appState.flashcards.filter === "practice" && rating === "known") {
+        buildFlashcardDeck(true);
+      } else {
+        nextFlashcard();
+      }
+    }
+
+    function resetFlashcardProgress() {
+      const t = I18N[appState.lang || "en"];
+      appState.flashcards.ratings = {};
+      saveState();
+      buildFlashcardDeck(false);
+      renderReferenceWordList();
+      showToast(t.fcToastReset);
+    }
+
+    function updateFlashcardMasteryStats() {
+      const ratings = appState.flashcards.ratings || {};
+      const knownCount = Object.values(ratings).filter(r => r === "known").length;
+      const practiceCount = Object.values(ratings).filter(r => r === "practice").length;
+
+      document.getElementById("fc-known-count").textContent = knownCount;
+      const pCountEl = document.getElementById("fc-practice-count");
+      if (pCountEl) pCountEl.textContent = practiceCount;
+
+      const pct = Math.round((knownCount / FLASHCARDS.length) * 100);
+      document.getElementById("fc-mastery-bar").style.width = `${pct}%`;
+    }
+
+    function renderCurrentFlashcard() {
+      const t = I18N[appState.lang || "en"];
+      const inner = document.getElementById("fc-card-inner");
+      if (inner) inner.classList.toggle("rotate-y-180", fcFlipped);
+
+      if (fcDeck.length === 0) {
+        document.getElementById("fc-current-idx").textContent = "0";
+        document.getElementById("fc-total-count").textContent = "0";
+        document.getElementById("fc-front-badge").textContent = "✓";
+        document.getElementById("fc-front-main").textContent = t.fcEmptyPractice;
+        document.getElementById("fc-front-sub").textContent = "";
+        document.getElementById("fc-back-main").textContent = t.fcEmptyPractice;
+        document.getElementById("fc-back-sub").textContent = "";
+        return;
+      }
+
+      const card = fcDeck[fcIndex];
+      const dir = appState.flashcards.direction || "en-sv";
+      const rating = (appState.flashcards.ratings || {})[card.id];
+
+      document.getElementById("fc-current-idx").textContent = fcIndex + 1;
+      document.getElementById("fc-total-count").textContent = fcDeck.length;
+
+      // Status pill
+      const statusPill = document.getElementById("fc-status-pill");
+      if (rating === "known") {
+        statusPill.textContent = t.fcStatusKnown;
+        statusPill.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#EBF2EE] text-[#083A22] border border-[#083A22]/30";
+      } else if (rating === "practice") {
+        statusPill.textContent = t.fcStatusPractice;
+        statusPill.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#F7EEF1] text-[#8C4A60] border border-[#8C4A60]/30";
+      } else {
+        statusPill.textContent = t.fcStatusUnmarked;
+        statusPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-[#4A6356] border border-[#D6E2DC]";
+      }
+
+      if (dir === "en-sv") {
+        document.getElementById("fc-front-badge").textContent = card.category === "story" ? t.fcBadgeStoryEn : t.fcBadgeAdjEn;
+        document.getElementById("fc-front-main").textContent = card.en;
+        document.getElementById("fc-front-sub").textContent = card.enSub;
+
+        document.getElementById("fc-back-badge").textContent = card.category === "story" ? t.fcBadgeStorySv : t.fcBadgeAdjSv;
+        document.getElementById("fc-back-main").textContent = card.sv;
+        document.getElementById("fc-back-sub").textContent = card.svSub;
+      } else {
+        document.getElementById("fc-front-badge").textContent = card.category === "story" ? t.fcBadgeStorySv : t.fcBadgeAdjSv;
+        document.getElementById("fc-front-main").textContent = card.sv;
+        document.getElementById("fc-front-sub").textContent = card.enSub;
+
+        document.getElementById("fc-back-badge").textContent = card.category === "story" ? t.fcBadgeStoryEn : t.fcBadgeAdjEn;
+        document.getElementById("fc-back-main").textContent = card.en;
+        document.getElementById("fc-back-sub").textContent = card.svSub;
+      }
+    }
+
+    function toggleWordListOverview() {
+      const t = I18N[appState.lang || "en"];
+      const grid = document.getElementById("fc-reference-grid");
+      const chevron = document.getElementById("fc-list-chevron");
+      const label = document.getElementById("ui-fc-list-toggle");
+      const isHidden = grid.classList.toggle("hidden");
+      chevron.classList.toggle("rotate-180", !isHidden);
+      label.textContent = isHidden ? t.fcListShow : t.fcListHide;
+    }
+
+    function renderReferenceWordList() {
+      const grid = document.getElementById("fc-reference-grid");
+      const ratings = appState.flashcards.ratings || {};
+      grid.innerHTML = FLASHCARDS.map(c => {
+        const r = ratings[c.id];
+        const borderCls = r === "known"
+          ? "border-[#083A22]/40 bg-[#EBF2EE]/60"
+          : r === "practice"
+            ? "border-[#8C4A60]/40 bg-[#F7EEF1]/60"
+            : "border-[#D6E2DC] bg-[#FAF9F5]";
+        const dot = r === "known" ? "✓" : r === "practice" ? "↻" : "•";
+        return `
+          <div class="p-3 rounded-xl border ${borderCls} flex items-start justify-between gap-2 text-xs">
+            <div>
+              <div class="font-extrabold text-[#083A22]">${c.en}</div>
+              <div class="text-[#4A6356] mt-0.5">${c.sv}</div>
+            </div>
+            <span class="font-bold text-[#083A22] shrink-0">${dot}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        const tab0 = document.getElementById("tab-0");
+        if (!tab0 || tab0.classList.contains("hidden")) return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          nextFlashcard();
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          prevFlashcard();
+        }
+      });
+    }
+
+    // =========================================================================
+    // EXERCISE DOM RENDERING & INSTANT ENTER-KEY GRADING
+    // =========================================================================
+
+    function focusNextExerciseInput(currentInput) {
+      const inputs = Array.from(document.querySelectorAll(".exercise-input"));
+      const idx = inputs.indexOf(currentInput);
+      if (idx === -1) return;
+
+      // Prefer next empty or ungraded input
+      for (let i = idx + 1; i < inputs.length; i++) {
+        if (!inputs[i].classList.contains("border-emerald-600")) {
+          inputs[i].focus();
+          return;
+        }
+      }
+      if (idx + 1 < inputs.length) {
+        inputs[idx + 1].focus();
+      }
+    }
+
+    function handleEnterOnPart1(id, inputEl) {
+      const item = DATA.part1.find(q => q.id === id);
+      if (!item) return;
+      const fbEl = document.getElementById(`p1-fb-${id}`);
+      const ok = isMatch(inputEl.value, item.answers);
+      applyInputStyle(inputEl, fbEl, ok, appState.showKey.part1, item.answers.join(" / "));
+      updatePart1ScoreOnly();
+      if (ok) {
+        focusNextExerciseInput(inputEl);
+      } else {
+        inputEl.select();
+      }
+    }
+
+    function handleEnterOnPart2a(num, field, inputEl) {
+      const row = DATA.part2a.find(r => r.num === num);
+      if (!row) return;
+      const fbEl = document.getElementById(`p2a-${field}-fb-${num}`);
+      const ok = field === "adv"
+        ? isMatch(inputEl.value, row.adv)
+        : isSwedishTranslationMatch(inputEl.value, row.swe);
+      const keyTxt = field === "adv" ? row.adv[0] : row.displaySwe;
+      applyInputStyle(inputEl, fbEl, ok, appState.showKey.part2, keyTxt);
+      updatePart2ScoreOnly();
+      if (ok) {
+        focusNextExerciseInput(inputEl);
+      } else {
+        inputEl.select();
+      }
+    }
+
+    function handleEnterOnPart2b(qNum, blankIdx, bId, inputEl) {
+      const q = DATA.part2b.find(item => item.num === qNum);
+      if (!q) return;
+      const blanks = q.parts.filter(p => typeof p !== "string");
+      const part = blanks[blankIdx];
+      if (!part) return;
+      const fbEl = document.getElementById(`p2b-fb-${bId}`);
+      const ok = isMatch(inputEl.value, part.answers);
+      const displayAns = q.num === 7 ? "Happily" : part.answers.join(" / ");
+      applyInputStyle(inputEl, fbEl, ok, appState.showKey.part2, displayAns);
+      updatePart2ScoreOnly();
+      if (ok) {
+        focusNextExerciseInput(inputEl);
+      } else {
+        inputEl.select();
+      }
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-questions");
+      container.innerHTML = DATA.part1.map(item => `
+        <div class="p-3.5 rounded-2xl bg-[#FAF9F5] border border-[#D6E2DC]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center flex-wrap gap-2 text-sm sm:text-base">
+              <span class="font-extrabold text-[#083A22] w-6 shrink-0">${item.id}.</span>
+              <span class="text-[#1A2E24]">${item.before}</span>
+              <div class="inline-flex flex-col">
+                <div class="inline-flex items-center gap-1.5">
+                  <input type="text" id="p1-q-${item.id}" autocomplete="off" spellcheck="false"
+                    placeholder="English..."
+                    oninput="handlePart1Input(${item.id}, this.value)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault(); handleEnterOnPart1(${item.id}, this);}"
+                    class="exercise-input w-40 sm:w-48 px-3 py-1.5 text-sm font-semibold bg-white border border-[#CFE0D7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#083A22] transition" />
+                  <span class="text-[#4A6356] text-sm italic">(${item.hint})</span>
+                </div>
+                <span id="p1-fb-${item.id}" class="text-xs font-bold mt-1 hidden"></span>
+              </div>
+              <span class="text-[#1A2E24]">${item.after}</span>
+            </div>
+
+            <button type="button" onclick="toggleHint('hint-p1-${item.id}')"
+              class="hint-toggle-btn no-print self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FEF7E6] text-[#7A4B00] border border-[#F3D078] hover:bg-[#FDE68A] transition cursor-pointer">
+              💡 Hint
+            </button>
+          </div>
+
+          <div id="hint-p1-${item.id}" class="hidden mt-2.5 p-3 rounded-xl bg-[#FEF7E6] border border-[#F3D078] text-xs sm:text-sm text-[#5C3A00] no-print">
+            <strong>💡 Help:</strong> ${item.clue.en}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart2() {
+      const tbody = document.getElementById("part2a-tbody");
+      const rowsHtml = DATA.part2a.map(row => `
+        <tr class="hover:bg-[#FAF9F5] transition">
+          <td class="py-2.5 px-3 font-extrabold text-[#083A22] align-top">${row.num}</td>
+          <td class="py-2.5 px-3 font-bold text-[#1A2E24] align-top">${row.adj}</td>
+          <td class="py-2.5 px-3 align-top">
+            <input type="text" id="p2a-adv-${row.num}" autocomplete="off" spellcheck="false" placeholder="adverb..."
+              oninput="handlePart2aInput(${row.num}, 'adv', this.value)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); handleEnterOnPart2a(${row.num}, 'adv', this);}"
+              class="exercise-input w-full max-w-[180px] px-2.5 py-1.5 text-sm font-semibold bg-white border border-[#CFE0D7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#083A22] transition" />
+            <div id="p2a-adv-fb-${row.num}" class="text-xs font-bold mt-1 hidden"></div>
+          </td>
+          <td class="py-2.5 px-3 align-top">
+            <input type="text" id="p2a-swe-${row.num}" autocomplete="off" placeholder="Swedish translation..."
+              oninput="handlePart2aInput(${row.num}, 'swe', this.value)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); handleEnterOnPart2a(${row.num}, 'swe', this);}"
+              class="exercise-input w-full max-w-[260px] px-2.5 py-1.5 text-sm bg-white border border-[#CFE0D7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#083A22] transition" />
+            <div id="p2a-swe-fb-${row.num}" class="text-xs font-bold mt-1 hidden"></div>
+            <div id="hint-p2a-${row.num}" class="hidden mt-2 p-2.5 rounded-xl bg-[#FEF7E6] border border-[#F3D078] text-xs text-[#5C3A00] no-print">
+              <strong>💡 Help:</strong> ${row.clue.en}
+            </div>
+          </td>
+          <td class="py-2.5 px-3 text-right align-top no-print">
+            <button type="button" onclick="toggleHint('hint-p2a-${row.num}')"
+              class="hint-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FEF7E6] text-[#7A4B00] border border-[#F3D078] hover:bg-[#FDE68A] transition cursor-pointer whitespace-nowrap">
+              💡 Hint
+            </button>
+          </td>
+        </tr>
+      `).join("");
+      tbody.insertAdjacentHTML("beforeend", rowsHtml);
+
+      const bContainer = document.getElementById("part2b-questions");
+      bContainer.innerHTML = DATA.part2b.map(q => {
+        let blankIdx = 0;
+        const sentenceHtml = q.parts.map(part => {
+          if (typeof part === "string") {
+            return `<span class="text-[#1A2E24]">${part}</span>`;
+          } else {
+            const currentBlankIdx = blankIdx;
+            const bId = `${q.num}_${currentBlankIdx}`;
+            blankIdx++;
+            return `
+              <span class="inline-flex flex-col align-middle my-0.5">
+                <span class="inline-flex items-center gap-1">
+                  <input type="text" id="p2b-q-${bId}" autocomplete="off" spellcheck="false" placeholder="..."
+                    oninput="handlePart2bInput('${bId}', this.value)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault(); handleEnterOnPart2b(${q.num}, ${currentBlankIdx}, '${bId}', this);}"
+                    class="exercise-input w-32 sm:w-36 px-2.5 py-1 text-sm font-semibold bg-white border border-[#CFE0D7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#083A22] transition" />
+                  <span class="text-[#4A6356] text-xs sm:text-sm italic">(${part.hint})</span>
+                </span>
+                <span id="p2b-fb-${bId}" class="text-xs font-bold mt-0.5 hidden"></span>
+              </span>
+            `;
+          }
+        }).join("");
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#FAF9F5] border border-[#D6E2DC]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-baseline gap-2.5 text-sm sm:text-base leading-relaxed flex-1">
+                <span class="font-extrabold text-[#083A22] w-6 shrink-0">${q.num}.</span>
+                <div class="flex-1">${sentenceHtml}</div>
+              </div>
+              <button type="button" onclick="toggleHint('hint-p2b-${q.num}')"
+                class="hint-toggle-btn no-print self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FEF7E6] text-[#7A4B00] border border-[#F3D078] hover:bg-[#FDE68A] transition cursor-pointer">
+                💡 Hint
+              </button>
+            </div>
+            <div id="hint-p2b-${q.num}" class="hidden mt-2.5 p-3 rounded-xl bg-[#FEF7E6] border border-[#F3D078] text-xs sm:text-sm text-[#5C3A00] no-print">
+              <strong>💡 Grammar Tip:</strong> ${q.clue.en}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPart3() {
+      const container3 = document.getElementById("part3-questions");
+      container3.innerHTML = DATA.part3.map(q => `
+        <div class="p-3.5 rounded-2xl bg-[#FAF9F5] border border-[#D6E2DC]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm sm:text-base">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <span class="font-extrabold text-[#083A22] w-6 shrink-0">${q.num}.</span>
+              <span class="text-[#1A2E24]">${q.before}</span>
+              <span class="inline-flex items-center gap-1.5 bg-white px-2 py-1 rounded-xl border border-[#CFE0D7] shadow-2xs">
+                ${q.options.map((opt, i) => `
+                  <button type="button" id="p3-opt-${q.num}-${opt}" onclick="selectPart3Option(${q.num}, '${opt}')"
+                    class="px-2.5 py-1 rounded-lg text-sm font-bold transition cursor-pointer bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]">
+                    ${opt}
+                  </button>
+                  ${i === 0 ? '<span class="text-[#B8CBC1] font-light">/</span>' : ''}
+                `).join("")}
+              </span>
+              <span class="text-[#1A2E24]">${q.after}</span>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+              <div id="p3-fb-${q.num}" class="text-xs font-extrabold hidden"></div>
+              <button type="button" onclick="toggleHint('hint-p3-${q.num}')"
+                class="hint-toggle-btn no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FEF7E6] text-[#7A4B00] border border-[#F3D078] hover:bg-[#FDE68A] transition cursor-pointer">
+                💡 Hint
+              </button>
+            </div>
+          </div>
+
+          <div id="hint-p3-${q.num}" class="hidden mt-2.5 p-3 rounded-xl bg-[#FEF7E6] border border-[#F3D078] text-xs sm:text-sm text-[#5C3A00] no-print">
+            <strong>💡 Grammar Rule:</strong> ${q.clue.en}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleHint(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.classList.toggle("hidden");
+      }
+    }
+
+    // =========================================================================
+    // INPUT HANDLING & LOCALSTORAGE
+    // =========================================================================
+
+    function handlePart1Input(id, val) {
+      appState.part1[id] = val;
+      clearInputFeedback(`p1-q-${id}`, `p1-fb-${id}`);
+      saveState();
+    }
+
+    function handlePart2aInput(num, field, val) {
+      if (!appState.part2a[num]) appState.part2a[num] = {};
+      appState.part2a[num][field] = val;
+      clearInputFeedback(`p2a-${field}-${num}`, `p2a-${field}-fb-${num}`);
+      saveState();
+    }
+
+    function handlePart2bInput(bId, val) {
+      appState.part2b[bId] = val;
+      clearInputFeedback(`p2b-q-${bId}`, `p2b-fb-${bId}`);
+      saveState();
+    }
+
+    function selectPart3Option(num, opt) {
+      appState.part3[num] = opt;
+      updatePart3ButtonStyles(num, false);
+      const fb = document.getElementById(`p3-fb-${num}`);
+      if (fb) fb.classList.add("hidden");
+      saveState();
+    }
+
+    function clearInputFeedback(inputId, fbId) {
+      const el = document.getElementById(inputId);
+      const fb = document.getElementById(fbId);
+      if (el) {
+        el.classList.remove("border-emerald-600", "bg-emerald-50", "text-emerald-950", "border-[#8C4A60]", "bg-[#F7EEF1]", "text-[#632B3E]");
+        el.classList.add("border-[#CFE0D7]", "bg-white");
+      }
+      if (fb) {
+        fb.classList.add("hidden");
+      }
+    }
+
+    function saveState() {
+      appState.studentName = document.getElementById("student-name").value;
+      const t = I18N[appState.lang || "en"];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const status = document.getElementById("save-status");
+        status.innerHTML = `<svg class="w-3.5 h-3.5 text-[#0E4D2E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path></svg> <span id="ui-saved-text">${t.savedText}</span>`;
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            flashcards: {
+              ...appState.flashcards,
+              ...(parsed.flashcards || {})
+            }
+          };
+        }
+      } catch (e) {
+        console.warn("Could not read from localStorage:", e);
+      }
+    }
+
+    function restoreInputsFromState() {
+      document.getElementById("student-name").value = appState.studentName || "";
+
+      Object.entries(appState.part1 || {}).forEach(([id, val]) => {
+        const el = document.getElementById(`p1-q-${id}`);
+        if (el) el.value = val;
+      });
+
+      Object.entries(appState.part2a || {}).forEach(([num, obj]) => {
+        if (obj.adv) {
+          const elAdv = document.getElementById(`p2a-adv-${num}`);
+          if (elAdv) elAdv.value = obj.adv;
+        }
+        if (obj.swe) {
+          const elSwe = document.getElementById(`p2a-swe-${num}`);
+          if (elSwe) elSwe.value = obj.swe;
+        }
+      });
+
+      Object.entries(appState.part2b || {}).forEach(([bId, val]) => {
+        const el = document.getElementById(`p2b-q-${bId}`);
+        if (el) el.value = val;
+      });
+
+      Object.entries(appState.part3 || {}).forEach(([num, opt]) => {
+        updatePart3ButtonStyles(Number(num), false);
+      });
+    }
+
+    // =========================================================================
+    // GRADING LOGIC & ANSWER KEY
+    // =========================================================================
+
+    function normalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?;:"']/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function isMatch(userVal, validAnswers) {
+      const normUser = normalize(userVal);
+      if (!normUser) return false;
+      return validAnswers.some(ans => normalize(ans) === normUser);
+    }
+
+    function isSwedishTranslationMatch(userVal, validList) {
+      const normUser = normalize(userVal);
+      if (!normUser) return false;
+      const parts = normUser.split(/[\/,]+|\boch\b/).map(p => p.trim()).filter(Boolean);
+      if (parts.length === 0) return false;
+      return parts.every(part =>
+        validList.some(valid => normalize(valid).includes(part) && part.length >= 2)
+      );
+    }
+
+    function applyInputStyle(inputEl, fbEl, isCorrect, showKey, keyText) {
+      if (!inputEl) return;
+      const t = I18N[appState.lang || "en"];
+      inputEl.classList.remove("border-[#CFE0D7]", "bg-white", "border-emerald-600", "bg-emerald-50", "text-emerald-950", "border-[#8C4A60]", "bg-[#F7EEF1]", "text-[#632B3E]");
+
+      if (isCorrect) {
+        inputEl.classList.add("border-emerald-600", "bg-emerald-50", "text-emerald-950");
+        if (fbEl) {
+          fbEl.textContent = t.fbCorrect;
+          fbEl.className = "text-xs font-extrabold text-[#0E4D2E] mt-1 block";
+        }
+      } else {
+        inputEl.classList.add("border-[#8C4A60]", "bg-[#F7EEF1]", "text-[#632B3E]");
+        if (fbEl) {
+          fbEl.textContent = showKey ? `${t.fbKeyPrefix} ${keyText}` : t.fbWrongTry;
+          fbEl.className = "text-xs font-extrabold text-[#8C4A60] mt-1 block";
+        }
+      }
+    }
+
+    function updatePart1ScoreOnly() {
+      const t = I18N[appState.lang || "en"];
+      let score = 0;
+      DATA.part1.forEach(item => {
+        const el = document.getElementById(`p1-q-${item.id}`);
+        if (isMatch(el ? el.value : "", item.answers)) score++;
+      });
+      document.getElementById("score-part1").textContent = `${t.scorePrefix} ${score} / ${MAX_PART1}`;
+      saveState();
+      updateTotalScoreDisplay();
+      return score;
+    }
+
+    function updatePart2ScoreOnly() {
+      const t = I18N[appState.lang || "en"];
+      let score = 0;
+      DATA.part2a.forEach(row => {
+        const advEl = document.getElementById(`p2a-adv-${row.num}`);
+        const sweEl = document.getElementById(`p2a-swe-${row.num}`);
+        if (isMatch(advEl ? advEl.value : "", row.adv)) score++;
+        if (isSwedishTranslationMatch(sweEl ? sweEl.value : "", row.swe)) score++;
+      });
+      DATA.part2b.forEach(q => {
+        let blankIdx = 0;
+        q.parts.forEach(part => {
+          if (typeof part !== "string") {
+            const bId = `${q.num}_${blankIdx++}`;
+            const el = document.getElementById(`p2b-q-${bId}`);
+            if (isMatch(el ? el.value : "", part.answers)) score++;
+          }
+        });
+      });
+      document.getElementById("score-part2").textContent = `${t.scorePrefix} ${score} / ${MAX_PART2}`;
+      saveState();
+      updateTotalScoreDisplay();
+      return score;
+    }
+
+    function checkPart1(silent = false) {
+      const t = I18N[appState.lang || "en"];
+      if (!silent) appState.checked.part1 = true;
+      let score = 0;
+      DATA.part1.forEach(item => {
+        const inputEl = document.getElementById(`p1-q-${item.id}`);
+        const fbEl = document.getElementById(`p1-fb-${item.id}`);
+        const val = inputEl ? inputEl.value : "";
+        const correct = isMatch(val, item.answers);
+        if (correct) score++;
+        if (!silent) {
+          applyInputStyle(inputEl, fbEl, correct, appState.showKey.part1, item.answers.join(" / "));
+        }
+      });
+      document.getElementById("score-part1").textContent = `${t.scorePrefix} ${score} / ${MAX_PART1}`;
+      saveState();
+      updateTotalScoreDisplay();
+      return score;
+    }
+
+    function checkPart2(silent = false) {
+      const t = I18N[appState.lang || "en"];
+      if (!silent) appState.checked.part2 = true;
+      let score = 0;
+
+      DATA.part2a.forEach(row => {
+        const advEl = document.getElementById(`p2a-adv-${row.num}`);
+        const advFb = document.getElementById(`p2a-adv-fb-${row.num}`);
+        const advOk = isMatch(advEl ? advEl.value : "", row.adv);
+        if (advOk) score++;
+        if (!silent) {
+          applyInputStyle(advEl, advFb, advOk, appState.showKey.part2, row.adv[0]);
+        }
+
+        const sweEl = document.getElementById(`p2a-swe-${row.num}`);
+        const sweFb = document.getElementById(`p2a-swe-fb-${row.num}`);
+        const sweOk = isSwedishTranslationMatch(sweEl ? sweEl.value : "", row.swe);
+        if (sweOk) score++;
+        if (!silent) {
+          applyInputStyle(sweEl, sweFb, sweOk, appState.showKey.part2, row.displaySwe);
+        }
+      });
+
+      DATA.part2b.forEach(q => {
+        let blankIdx = 0;
+        q.parts.forEach(part => {
+          if (typeof part !== "string") {
+            const bId = `${q.num}_${blankIdx}`;
+            blankIdx++;
+            const inputEl = document.getElementById(`p2b-q-${bId}`);
+            const fbEl = document.getElementById(`p2b-fb-${bId}`);
+            const ok = isMatch(inputEl ? inputEl.value : "", part.answers);
+            if (ok) score++;
+            if (!silent) {
+              const displayAns = q.num === 7 ? "Happily" : part.answers.join(" / ");
+              applyInputStyle(inputEl, fbEl, ok, appState.showKey.part2, displayAns);
+            }
+          }
+        });
+      });
+
+      document.getElementById("score-part2").textContent = `${t.scorePrefix} ${score} / ${MAX_PART2}`;
+      saveState();
+      updateTotalScoreDisplay();
+      return score;
+    }
+
+    function checkPart3(silent = false) {
+      const t = I18N[appState.lang || "en"];
+      if (!silent) appState.checked.part3 = true;
+      let score = 0;
+
+      DATA.part3.forEach(q => {
+        const chosen = appState.part3[q.num];
+        const ok = chosen === q.correct;
+        if (ok) score++;
+        if (!silent) {
+          updatePart3ButtonStyles(q.num, true);
+          const fbEl = document.getElementById(`p3-fb-${q.num}`);
+          if (fbEl) {
+            if (ok) {
+              fbEl.textContent = t.fbCorrectShort;
+              fbEl.className = "text-xs font-extrabold text-[#0E4D2E] shrink-0 block";
+            } else {
+              fbEl.textContent = appState.showKey.part3 ? `${t.fbKeyPrefix} ${q.correct}` : t.fbWrongShort;
+              fbEl.className = "text-xs font-extrabold text-[#8C4A60] shrink-0 block";
+            }
+          }
+        }
+      });
+
+      document.getElementById("score-part3").textContent = `${t.scorePrefix} ${score} / ${MAX_PART3}`;
+      saveState();
+      updateTotalScoreDisplay();
+      return score;
+    }
+
+    function updatePart3ButtonStyles(num, evaluated) {
+      const q = DATA.part3.find(item => item.num === num);
+      if (!q) return;
+      const chosen = appState.part3[num];
+
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`p3-opt-${num}-${opt}`);
+        if (!btn) return;
+        btn.className = "px-2.5 py-1 rounded-lg text-sm font-bold transition cursor-pointer ";
+
+        if (!evaluated) {
+          if (chosen === opt) {
+            btn.className += "bg-[#083A22] text-white shadow-2xs";
+          } else {
+            btn.className += "bg-[#EBF2EE] text-[#083A22] hover:bg-[#DCE8E1]";
+          }
+        } else {
+          if (chosen === opt) {
+            if (opt === q.correct) {
+              btn.className += "bg-[#0E4D2E] text-white ring-2 ring-[#86EFAC]";
+            } else {
+              btn.className += "bg-[#8C4A60] text-white ring-2 ring-[#E5C6D0] line-through";
+            }
+          } else if (appState.showKey.part3 && opt === q.correct) {
+            btn.className += "bg-[#EBF2EE] text-[#083A22] border border-[#083A22]";
+          } else {
+            btn.className += "bg-[#F6F5F0] text-[#5E7569]";
+          }
+        }
+      });
+    }
+
+    function toggleKey(section) {
+      const t = I18N[appState.lang || "en"];
+      appState.showKey[section] = !appState.showKey[section];
+      const btn = document.getElementById(`key-btn-${section}`);
+      if (btn) {
+        btn.textContent = appState.showKey[section] ? t.hideKeyBtn : t.showKeyBtn;
+        btn.classList.toggle("bg-[#FEF7E6]", appState.showKey[section]);
+        btn.classList.toggle("text-[#5C3A00]", appState.showKey[section]);
+      }
+      if (section === "part1") checkPart1(false);
+      if (section === "part2") checkPart2(false);
+      if (section === "part3") checkPart3(false);
+    }
+
+    function updateAllScores(evaluateVisually = true) {
+      const s1 = checkPart1(!evaluateVisually && !appState.checked.part1);
+      const s2 = checkPart2(!evaluateVisually && !appState.checked.part2);
+      const s3 = checkPart3(!evaluateVisually && !appState.checked.part3);
+      const total = s1 + s2 + s3;
+      document.getElementById("total-score").textContent = `${total} / ${TOTAL_MAX_SCORE}`;
+      const pct = Math.round((total / TOTAL_MAX_SCORE) * 100);
+      document.getElementById("score-progress-bar").style.width = `${pct}%`;
+    }
+
+    function updateTotalScoreDisplay() {
+      const s1 = parseInt(document.getElementById("score-part1").textContent.split(":")[1]) || 0;
+      const s2 = parseInt(document.getElementById("score-part2").textContent.split(":")[1]) || 0;
+      const s3 = parseInt(document.getElementById("score-part3").textContent.split(":")[1]) || 0;
+      const total = s1 + s2 + s3;
+      document.getElementById("total-score").textContent = `${total} / ${TOTAL_MAX_SCORE}`;
+      const pct = Math.round((total / TOTAL_MAX_SCORE) * 100);
+      document.getElementById("score-progress-bar").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & RESET
+    // =========================================================================
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+
+      const panels = document.querySelectorAll(".section-panel");
+      const btns = document.querySelectorAll(".tab-btn");
+
+      btns.forEach(b => {
+        b.classList.remove("bg-[#083A22]", "text-white", "shadow-2xs");
+        b.classList.add("bg-[#EBF2EE]", "text-[#083A22]");
+      });
+
+      const activeBtn = document.getElementById(tabId === "all" ? "btn-all" : `btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-[#EBF2EE]", "text-[#083A22]");
+        activeBtn.classList.add("bg-[#083A22]", "text-white", "shadow-2xs");
+      }
+
+      // Show or hide tip banner depending on whether student is on Flashcards or Exercises
+      const tipBanner = document.getElementById("exercise-tip-banner");
+      if (tipBanner) {
+        if (tabId === "tab-0") {
+          tipBanner.classList.add("hidden");
+        } else {
+          tipBanner.classList.remove("hidden");
+        }
+      }
+
+      panels.forEach(panel => {
+        if (tabId === "all") {
+          // "Show all" displays all 3 graded practice exercises together
+          if (panel.id === "tab-0") {
+            panel.classList.add("hidden");
+          } else {
+            panel.classList.remove("hidden");
+          }
+        } else if (panel.id === tabId) {
+          panel.classList.remove("hidden");
+        } else {
+          panel.classList.add("hidden");
+        }
+      });
+    }
+
+    let pendingResetSection = null;
+    function resetSection(section) {
+      pendingResetSection = section;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingResetSection = null;
+    }
+
+    document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+      if (!pendingResetSection) return;
+      const sec = pendingResetSection;
+      const t = I18N[appState.lang || "en"];
+
+      if (sec === "part1") {
+        appState.part1 = {};
+        appState.checked.part1 = false;
+        DATA.part1.forEach(item => {
+          const el = document.getElementById(`p1-q-${item.id}`);
+          if (el) el.value = "";
+          clearInputFeedback(`p1-q-${item.id}`, `p1-fb-${item.id}`);
+        });
+        document.getElementById("score-part1").textContent = `${t.scorePrefix} 0 / ${MAX_PART1}`;
+      } else if (sec === "part2") {
+        appState.part2a = {};
+        appState.part2b = {};
+        appState.checked.part2 = false;
+        DATA.part2a.forEach(row => {
+          const a = document.getElementById(`p2a-adv-${row.num}`);
+          const s = document.getElementById(`p2a-swe-${row.num}`);
+          if (a) a.value = "";
+          if (s) s.value = "";
+          clearInputFeedback(`p2a-adv-${row.num}`, `p2a-adv-fb-${row.num}`);
+          clearInputFeedback(`p2a-swe-${row.num}`, `p2a-swe-fb-${row.num}`);
+        });
+        DATA.part2b.forEach(q => {
+          let bIdx = 0;
+          q.parts.forEach(p => {
+            if (typeof p !== "string") {
+              const bId = `${q.num}_${bIdx++}`;
+              const el = document.getElementById(`p2b-q-${bId}`);
+              if (el) el.value = "";
+              clearInputFeedback(`p2b-q-${bId}`, `p2b-fb-${bId}`);
+            }
+          });
+        });
+        document.getElementById("score-part2").textContent = `${t.scorePrefix} 0 / ${MAX_PART2}`;
+      } else if (sec === "part3") {
+        appState.part3 = {};
+        appState.checked.part3 = false;
+        DATA.part3.forEach(q => {
+          updatePart3ButtonStyles(q.num, false);
+          const fb = document.getElementById(`p3-fb-${q.num}`);
+          if (fb) fb.classList.add("hidden");
+        });
+        document.getElementById("score-part3").textContent = `${t.scorePrefix} 0 / ${MAX_PART3}`;
+      }
+
+      saveState();
+      updateTotalScoreDisplay();
+      closeConfirmModal();
+      showToast(t.toastCleared);
+    });
+
+    // =========================================================================
+    // EXPORT & PRINTING
+    // =========================================================================
+
+    function copyAllAnswers() {
+      const t = I18N[appState.lang || "en"];
+      const name = document.getElementById("student-name").value.trim() || t.notSpecified;
+      const totalScore = document.getElementById("total-score").textContent;
+      const lines = [];
+
+      lines.push("====================================================");
+      lines.push("VIDAR LJUNG – BEHIND THE GUN (ENGLISH PRACTICE)");
+      lines.push(`Student: ${name}`);
+      lines.push(`Total Score: ${totalScore}`);
+      lines.push("====================================================\n");
+
+      lines.push("--- PART 1: WORDS FROM THE TEXT ---");
+      DATA.part1.forEach(item => {
+        const ans = (appState.part1[item.id] || "").trim() || "___";
+        lines.push(`${item.id}. ${item.before} [${ans}] (${item.hint}) ${item.after}`);
+      });
+      lines.push("");
+
+      lines.push("--- PART 2A: ADJECTIVES AND ADVERBS (TABLE) ---");
+      DATA.part2a.forEach(row => {
+        const adv = (appState.part2a[row.num]?.adv || "").trim() || "___";
+        const swe = (appState.part2a[row.num]?.swe || "").trim() || "___";
+        lines.push(`${row.num}. ${row.adj} -> Adverb: ${adv} | Swedish: ${swe}`);
+      });
+      lines.push("");
+
+      lines.push("--- PART 2B: FILL IN THE BLANKS ---");
+      DATA.part2b.forEach(q => {
+        let bIdx = 0;
+        const sent = q.parts.map(p => {
+          if (typeof p === "string") return p;
+          const bId = `${q.num}_${bIdx++}`;
+          const val = (appState.part2b[bId] || "").trim() || "___";
+          return `[${val}] (${p.hint})`;
+        }).join("");
+        lines.push(`${q.num}. ${sent}`);
+      });
+      lines.push("");
+
+      lines.push("--- PART 3: TRANSLATIONS OF BLI ---");
+      DATA.part3.forEach(q => {
+        const val = appState.part3[q.num] || "___";
+        lines.push(`${q.num}. ${q.before} [${val}] ${q.after}`);
+      });
+
+      copyToClipboard(lines.join("\n"), t.toastCopiedAll);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const t = I18N[appState.lang || "en"];
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast(t.toastCopyErr);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function preparePrint() {
+      const t = I18N[appState.lang || "en"];
+      const name = document.getElementById("student-name").value.trim() || t.notSpecified;
+      document.getElementById("print-student-name").textContent = name;
+      document.getElementById("print-date").textContent = new Date().toLocaleDateString(appState.lang === "sv" ? "sv-SE" : "en-GB");
+      document.getElementById("print-score").textContent = document.getElementById("total-score").textContent;
+      window.print();
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3500);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
